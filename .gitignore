@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Generated geometry artifacts — regenerate with:
+#   python scripts/generate_profile.py
+# site_map.json is 334 MB / 2.17M sites (single blob > GitHub 100 MB hard limit)
+profile/site_map.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Simulation scratch output
+output/*
+!output/.gitkeep
