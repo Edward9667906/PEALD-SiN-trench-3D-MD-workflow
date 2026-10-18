@@ -5,7 +5,6 @@
 2. **DSMC + KMC → Diffusion & Coverage**: P41 transport via Knudsen diffusion into AR 5-10 trench, surface coverage vs depth
 
 ---
-
 ## Reactor & Process Conditions
 | Parameter | Value |
 |-----------|-------|
@@ -20,7 +19,6 @@
 | N₂ Inhibition | Pre-feed treatment (optional) |
 
 ---
-
 ## 3D Trench Profile (Fixed Geometry)
 | Parameter | Value |
 |-----------|-------|
@@ -33,9 +31,7 @@
 **Profile Model**: 3D trench array, periodic in Y (trench length), symmetry in X (half-trench)
 
 ---
-
 ## Surface Termination States (Key Variable)
-
 | Recipe | Top Corner | Upper Sidewall | Mid Sidewall | Bottom |
 |--------|------------|----------------|--------------|--------|
 | **Depo Only** (high H₂) | NH₂ (0.5), NH (0.3), Si-H (0.2) | NH₂ (0.4), NH (0.3), Si-H (0.3) | NH (0.4), Si-N-Si (0.4), Si-H (0.2) | Si-N-Si (0.6), Si≡N (0.3), Si-H (0.1) |
@@ -44,7 +40,6 @@
 *NHₓ density decreases top→bottom; N₂ inhibition flattens NHₓ gradient*
 
 ---
-
 ## Physics Mechanisms to Capture
 1. **SC Dependence**: P41 SC high on NHₓ (chemisorption via Si-N bond), low on Si-N-Si/Si≡N/Si-H
 2. **Flux Depletion**: High SC at top → precursor consumed before reaching bottom
@@ -53,9 +48,7 @@
 5. **Pinch-off Risk**: Overgrowth at top corner from high local coverage + parasitic CVD
 
 ---
-
 ## Simulation Workflow (Sequential Coupling)
-
 ```
 DFT (0 K, static)
     ↓ SC(E_ads, barrier) on 5 surface terminations
@@ -66,9 +59,7 @@ DSMC (Feature scale, Kn>>1, µs-ms)
 KMC (Process scale, seconds-hours)
     ↓ Coverage(z, t), conformality, pinch-off prediction
 ```
-
 ---
-
 ## Key Outputs
 | Output | Method | Use |
 |--------|--------|-----|
@@ -77,9 +68,7 @@ KMC (Process scale, seconds-hours)
 | Surface coverage θ(z, t_feed) | KMC | Conformality prediction |
 | Pinch-off time (cycles to closure) | KMC | Process window |
 | Optimal N₂ inhibition dose | KMC sweep | Recipe optimization |
-
 ---
-
 ## Directory Structure
 ```
 ├── dft/           # DFT calculations: SC on 5 terminations
@@ -90,11 +79,13 @@ KMC (Process scale, seconds-hours)
 ├── scripts/       # Automation, coupling, post-processing
 └── README.md      # This file
 ```
-
 ---
+## Interview‑derived artifacts (from grill‑me session)
 
+- `dsmc/dsmc_setup.py` : Python script that computes mean free path, Knudsen number, recommended DSMC cell size, time step, particles per cell, and example surface‑rate constants (based on 22 Torr, 450 °C conditions).
+- `docs/ccp_uniformity_plan.md` : Full interview summary – goals, key parameters, success metrics, DSMC‑DFT‑KMC workflow, coupling method, validation plan, and next steps.
+---
 ## Regenerating Generated Artifacts
-
 `profile/site_map.json` (334 MB, 2,175,342 sites) is **not tracked** — it exceeds GitHub's
 100 MB per-blob hard limit. Regenerate the full geometry set (STL, site_map, surface_map,
 mesh_info) with:
