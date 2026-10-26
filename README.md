@@ -85,11 +85,24 @@ KMC (Process scale, seconds-hours)
 - `dsmc/dsmc_setup.py` : Python script that computes mean free path, Knudsen number, recommended DSMC cell size, time step, particles per cell, and example surface‑rate constants (based on 22 Torr, 450 °C conditions).
 - `docs/ccp_uniformity_plan.md` : Full interview summary – goals, key parameters, success metrics, DSMC‑DFT‑KMC workflow, coupling method, validation plan, and next steps.
 ---
+## Python Environment
+
+The Python scripts use only the standard library. Python 3.14.2 was used to verify
+this repository's scripts. Create and use the project virtual environment in PowerShell:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip --version
+```
+
+Run scripts with `.\.venv\Scripts\python.exe` or activate the environment first.
+
+---
 ## Regenerating Generated Artifacts
 `profile/site_map.json` (334 MB, 2,175,342 sites) is **not tracked** — it exceeds GitHub's
 100 MB per-blob hard limit. Regenerate the full geometry set (STL, site_map, surface_map,
 mesh_info) with:
 
-```bash
-python scripts/generate_profile.py
+```powershell
+.\.venv\Scripts\python.exe scripts\generate_profile.py
 ```
