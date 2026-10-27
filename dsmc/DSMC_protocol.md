@@ -24,7 +24,7 @@
 |-----------|---------------|
 | **Domain** | Trench volume + 200 nm above opening (inlet development) |
 | **Initial Gas** | Steady N₂/H₂ background (90/10 or per recipe) at 20 Torr, 723 K wall |
-|| **Surface State** | Spatially varying termination from `profile/surface_map.json`:<br>- Continuous NH₂/NH/Si-H/Si-N-Si depth profiles per case (high_h2, medium_low_h2, high_h2_n2_inhibition)<br>- Case 3: N₂ inhibition transition at Z=0-30 nm ||
+| **Surface State** | Spatially varying termination from `profile/surface_map.json`:<br>- Continuous NH₂/NH/Si-H/Si-N-Si depth profiles per case (high_h2, medium_low_h2, high_h2_n2_inhibition)<br>- Case 3: N₂ inhibition transition at Z=0-30 nm |
 | **Temperature** | Wall: 723 K; Gas inlet: 423 K (showerhead) |
 
 ---
