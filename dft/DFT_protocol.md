@@ -59,9 +59,9 @@ E_ads = E(slab + P41) - E(slab) - E(P41_gas)
 |----------|---------|-------|---------|
 | P41 + NH₂ → SiH₂I-NH-Si + HI | Molecular ads | Dissociated | Ligand elimination step 1 |
 | P41 + NH → SiH₂I-N-Si + HI | Molecular ads | Dissociated | Ligand elimination step 2 |
-| P41 + Si-H → SiH₂I-Si + HI | Molecular ads | Dissociated | On Si-H termination |
-|| P41 + Si-N-Si → no reaction | - | - | Confirm inertness ||
-|| I* + H* → HI(g) | Adsorbed I, H | Gas HI | I removal (critical for clean film) ||
+| P41 + Si-H → no reaction | - | - | Confirm inertness |
+| P41 + Si-N-Si → no reaction | - | - | Confirm inertness |
+| I* + H* → HI(g) | Adsorbed I, H | Gas HI | I removal (critical for clean film) |
 
 ### C. Vibrational Analysis
 - Compute phonons for adsorbed states → partition functions
