@@ -18,8 +18,8 @@
 | Component | Specification |
 |-----------|---------------|
 | **Lattice** | From `profile/site_map.json`: 3D site coordinates, connectivity, initial termination |
-|| **Site Types** | {empty, NH₂, NH, Si-N-Si, Si-H, Si-I, P41_chem, P41_phys, SiN_film} ||
-|| **Initial Coverage** | From recipe (per `profile/surface_map.json` continuous depth profiles):<br>**high_h2**: NH₂/NH decrease Z=0→150 nm, Si-N-Si constant<br>**medium_low_h2**: NH₂/NH lower than high_h2, Si-N-Si constant higher<br>**high_h2_n2_inhibition**: N₂ inhibition transition Z=0-30 nm, matches high_h2 below 30 nm ||
+| **Site Types** | {empty, NH₂, NH, Si-N-Si, Si-H, Si-I, P41_chem, P41_phys, SiN_film} |
+| **Initial Coverage** | From recipe (per `profile/surface_map.json` continuous depth profiles):<br>**high_h2**: NH₂/NH decrease Z=0→150 nm, Si-N-Si constant<br>**medium_low_h2**: NH₂/NH lower than high_h2, Si-N-Si constant higher<br>**high_h2_n2_inhibition**: N₂ inhibition transition Z=0-30 nm, matches high_h2 below 30 nm |
 | **Temperature** | 723 K (constant) |
 
 ---
