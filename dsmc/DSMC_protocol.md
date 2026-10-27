@@ -24,7 +24,7 @@
 |-----------|---------------|
 | **Domain** | Trench volume + 200 nm above opening (inlet development) |
 | **Initial Gas** | Steady N₂/H₂ background (90/10 or per recipe) at 20 Torr, 723 K wall |
-| **Surface State** | Spatially varying termination from `profile/surface_map.json`:<br>- Top 20 nm: NH₂/NH/Si-H per recipe<br>- Mid: gradient NHₓ → Si-N-Si<br>- Bottom: Si-N-Si/Si≡N dominant |
+|| **Surface State** | Spatially varying termination from `profile/surface_map.json`:<br>- Continuous NH₂/NH/Si-H/Si-N-Si depth profiles per case (high_h2, medium_low_h2, high_h2_n2_inhibition)<br>- Case 3: N₂ inhibition transition at Z=0-30 nm ||
 | **Temperature** | Wall: 723 K; Gas inlet: 423 K (showerhead) |
 
 ---
@@ -34,7 +34,7 @@
 | Boundary | Condition | Parameters |
 |----------|-----------|------------|
 | **Top Inlet (Z=350 nm)** | **Inflow** – Maxwellian flux | - P41 mole fraction: 0.005-0.02 (from flow rate)<br>- Total pressure: 10-22 Torr<br>- Gas temp: 423 K<br>- Bulk velocity: slight downward drift |
-| **Trench Walls** | **Diffuse Reflection + Surface Reaction** | - Thermal Accommodation: α=1.0<br>- **Sticking Coefficient (from MD)**:<br>  S_P41(NH₂) = f(T, coverage) — **high**<br>  S_P41(NH) = f(T, coverage) — **medium**<br>  S_P41(Si-H) = f(T, coverage) — **low**<br>  S_P41(Si-N-Si) ≈ 0.01 — **near zero**<br>  S_P41(Si≡N) ≈ 0.001 — **near zero**<br>- **Coverage-dependent**: S decreases as sites fill (Langmuir) |
+| **Trench Walls** | **Diffuse Reflection + Surface Reaction** | - Thermal Accommodation: α=1.0<br>- **Sticking Coefficient (from MD)**:<br>  S_P41(NH₂) = f(T, coverage) — **high**<br>  S_P41(NH) = f(T, coverage) — **medium**<br>  S_P41(Si-H) = f(T, coverage) — **low**<br>  S_P41(Si-N-Si) ≈ 0.01 — **near zero**<br>- **Coverage-dependent**: S decreases as sites fill (Langmuir) |
 | **Trench Bottom** | Same as walls | Distinct termination map |
 | **Side Boundaries (X,Y)** | **Periodic** (trench array) | Symmetry: simulate half-trench (X≥0) |
 | **Outlet (Z=-50 nm)** | **Vacuum Pump** (open) | Absorbing boundary; tracks pumped P41 for mass balance |
@@ -52,8 +52,7 @@ S_P41(termination, θ_local) = S₀(termination) × (1 - θ_local/θ_sat)
 | NH₂ | 0.85 | 1.0 | Chemisorption, dissociative |
 | NH | 0.60 | 1.0 | Chemisorption, dissociative |
 | Si-H | 0.15 | 0.5 | Weak chemisorption |
-| Si-N-Si | 0.01 | 0.1 | Physisorption only |
-| Si≡N | 0.001 | 0.05 | Physisorption only |
+|| Si-N-Si | 0.01 | 0.1 | Physisorption only ||
 
 ### Reaction Probability (upon sticking)
 | Surface | Reaction | Probability | Products |

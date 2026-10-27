@@ -24,16 +24,14 @@
       "maximum": 22
     },
     "n2_inhibition_dose": {
-      "type": [
-        "string",
-        "number"
-      ]
+      "type": ["string", "number"]
     },
     "surface_termination": {
       "type": "string",
       "enum": [
-        "depo_only",
-        "n2_inhibition"
+        "high_h2",
+        "medium_low_h2",
+        "high_h2_n2_inhibition"
       ]
     }
   }

@@ -26,7 +26,7 @@
    - Output: species fluxes (SiH₂I₂, NHₓ, H₂, etc.) and energy‑angle distributions.
 
 2. **DFT** for surface energetics.
-   - Compute adsorption energies and activation barriers for SiH₂I₂ and NHₓ on terminations: Si‑H, N‑H, N‑H₂, Si‑N‑Si, Si≡N.
+   - Compute adsorption energies and activation barriers for SiH₂I₂ and NHₓ on terminations: Si‑H, N‑H, N‑H₂, Si‑N‑Si.
    - Provide sticking probabilities Sᵢ(E) and reaction rates.
 
 3. **KMC** for surface evolution.

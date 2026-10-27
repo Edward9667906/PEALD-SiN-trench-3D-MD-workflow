@@ -1,124 +1,77 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "PEALD SiN surface_map",
+  "title": "PEALD SiN surface_map (continuous depth profiles)",
   "type": "object",
   "required": [
-    "depo_only",
-    "n2_inhibition",
-    "metadata"
+    "metadata",
+    "cases"
   ],
   "properties": {
     "metadata": {
       "type": "object",
       "required": [
-        "lattice_constant_nm",
+        "depth_profile_nm",
+        "n_depth_points",
+        "dz_nm",
         "trench_depth_nm",
         "opening_cd_nm",
-        "y_period_nm"
+        "bottom_width_nm",
+        "species",
+        "case_keys"
       ],
       "properties": {
-        "lattice_constant_nm": {
-          "const": 0.3,
-          "type": "number"
+        "depth_profile_nm": { "type": "string" },
+        "n_depth_points": { "type": "integer", "minimum": 1 },
+        "dz_nm": { "type": "number", "exclusiveMinimum": 0 },
+        "trench_depth_nm": { "const": 150, "type": "number" },
+        "opening_cd_nm": { "const": 15, "type": "number" },
+        "bottom_width_nm": { "const": 5, "type": "number" },
+        "species": {
+          "type": "array",
+          "items": { "const": "NH2" },
+          "contains": true
         },
-        "trench_depth_nm": {
-          "const": 150,
-          "type": "number"
-        },
-        "opening_cd_nm": {
-          "const": 15,
-          "type": "number"
-        },
-        "y_period_nm": {
-          "const": 50,
-          "type": "number"
-        }
-      }
-    },
-    "depo_only": {
-      "type": "object",
-      "required": [
-        "0-20nm_depth",
-        "20-60nm_depth",
-        "60-100nm_depth",
-        "100-150nm_depth"
-      ],
-      "properties": {
-        "0-20nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
-        },
-        "20-60nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
-        },
-        "60-100nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
-        },
-        "100-150nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
+        "case_keys": {
+          "type": "array",
+          "items": {
+            "enum": ["high_h2", "medium_low_h2", "high_h2_n2_inhibition"]
           }
         }
       }
     },
-    "n2_inhibition": {
+    "cases": {
       "type": "object",
       "required": [
-        "0-20nm_depth",
-        "20-60nm_depth",
-        "60-100nm_depth",
-        "100-150nm_depth"
+        "high_h2",
+        "medium_low_h2",
+        "high_h2_n2_inhibition"
       ],
       "properties": {
-        "0-20nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
+        "high_h2": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/depth_point" }
         },
-        "20-60nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
+        "medium_low_h2": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/depth_point" }
         },
-        "60-100nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
-        },
-        "100-150nm_depth": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
+        "high_h2_n2_inhibition": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/depth_point" }
         }
+      }
+    }
+  },
+  "definitions": {
+    "depth_point": {
+      "type": "object",
+      "required": ["z_nm", "NH2", "NH", "Si-N-Si", "Si-H"],
+      "properties": {
+        "z_nm": { "type": "number", "minimum": 0, "maximum": 150 },
+        "NH2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "NH": { "type": "number", "minimum": 0, "maximum": 1 },
+        "Si-N-Si": { "type": "number", "minimum": 0, "maximum": 1 },
+        "Si-H": { "type": "number", "minimum": 0, "maximum": 1 }
       }
     }
   }

@@ -18,8 +18,8 @@
 | Component | Specification |
 |-----------|---------------|
 | **Lattice** | From `profile/site_map.json`: 3D site coordinates, connectivity, initial termination |
-| **Site Types** | {empty, NH₂, NH, Si-N-Si, Si≡N, Si-H, Si-I, P41_chem, P41_phys, SiN_film} |
-| **Initial Coverage** | From recipe:<br>**Depo Only**: Top=NH₂(0.5)/NH(0.3)/Si-H(0.2) → Bottom=Si-N-Si(0.6)/Si≡N(0.3)/Si-H(0.1)<br>**N₂ Inhib**: Uniform NH₂(0.1)/NH(0.1)/Si-H(0.8) |
+|| **Site Types** | {empty, NH₂, NH, Si-N-Si, Si-H, Si-I, P41_chem, P41_phys, SiN_film} ||
+|| **Initial Coverage** | From recipe (per `profile/surface_map.json` continuous depth profiles):<br>**high_h2**: NH₂/NH decrease Z=0→150 nm, Si-N-Si constant<br>**medium_low_h2**: NH₂/NH lower than high_h2, Si-N-Si constant higher<br>**high_h2_n2_inhibition**: N₂ inhibition transition Z=0-30 nm, matches high_h2 below 30 nm ||
 | **Temperature** | 723 K (constant) |
 
 ---
@@ -102,7 +102,7 @@
 2. **Conformality**: CF = thickness(bottom) / thickness(top) vs cycle number
 3. **Pinch-off Detection**: Top corner coverage > 0.9 ML → neck closure prediction
 4. **Recipe Comparison**: 
-   - Depo only vs N₂ inhibition
+   - Depo only vs N₂ inhibition (high_h2 vs high_h2_n2_inhibition)
    - Feed time sweep (0.3, 0.9, 1.5 s)
    - Pressure sweep (10, 15, 22 Torr)
 5. **I Residue Profile**: θ_SiI(z) vs cycle → film quality
@@ -131,7 +131,7 @@
 2. Parse `dsmc/results/flux_profile.json` → Γ_P41(z) interpolation
 3. Implement event classes with rates from MD/DFT tables
 4. Run baseline: Depo only, 0.9s feed, 200 cycles
-5. Run variant: N₂ inhibition, 0.9s feed, 200 cycles
+5. Run variant: N₂ inhibition (high_h2_n2_inhibition), 0.9s feed, 200 cycles
 6. Sweep feed time (0.3, 0.9, 1.5s) for both recipes
 7. Output coverage profiles → `kmc/results/coverage_vs_depth_cycle{N}.csv`
 8. Generate conformality plot → `kmc/results/conformality_vs_cycle.png`

@@ -24,9 +24,8 @@
 | MD-1 | NH₂-rich | SiNₓ, 50% NH₂, 30% NH, 20% Si-H | 5×5 nm² |
 | MD-2 | NH-rich | SiNₓ, 20% NH₂, 50% NH, 30% Si-H | 5×5 nm² |
 | MD-3 | Low NHₓ (inhibited) | SiNₓ, 10% NH₂, 10% NH, 80% Si-H | 5×5 nm² |
-| MD-4 | Si-N-Si bridging | Crystalline β-Si₃N₄ (001) | 5×5 nm² |
-| MD-5 | Si≡N terminal | N-terminated SiN | 5×5 nm² |
-| MD-6 | Si-H | H-terminated Si | 5×5 nm² |
+|| MD-4 | Si-N-Si bridging | Crystalline β-Si₃N₄ (001) | 5×5 nm² ||
+|| MD-5 | Si-H | H-terminated Si | 5×5 nm² ||
 
 #### Gas Phase
 - **P41 (SiH₂I₂)**: Single molecule injected per run, random orientation
@@ -53,9 +52,8 @@
 | MD-1a | NH₂-rich | 0.1 eV (thermal) | 50 | S_P41, adsorption geometry, dissociation? |
 | MD-1b | NH-rich | 0.1 eV | 50 | S_P41 |
 | MD-1c | Low NHₓ | 0.1 eV | 50 | S_P41 |
-| MD-1d | Si-N-Si | 0.1 eV | 30 | S_P41 (expect ~0) |
-| MD-1e | Si≡N | 0.1 eV | 30 | S_P41 (expect ~0) |
-| MD-1f | Si-H | 0.1 eV | 30 | S_P41 |
+|| MD-1d | Si-N-Si | 0.1 eV | 30 | S_P41 (expect ~0) ||
+|| MD-1e | Si-H | 0.1 eV | 30 | S_P41 ||
 
 ### Phase 2: Ion-Assisted Sticking (PEALD Conditions)
 | Run | Surface | Ion Species | Ion Energy | P41 Co-injection | Output |
@@ -134,7 +132,7 @@ dump traj all custom 1000 dump.md id type x y z vx vy vz c_q
 ---
 
 ## Execution Plan
-1. Validate ReaxFF against DFT: E_ads, E_a for 5 terminations
+1. Validate ReaxFF against DFT: E_ads, E_a for 4 terminations
 2. Run Phase 1 (thermal SC) → primary SC table
 3. Run Phase 2 (ion assist) → PEALD correction factors
 4. Run Phase 3 (physisorption) → parasitic CVD parameters
