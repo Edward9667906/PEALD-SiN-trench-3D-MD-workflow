@@ -1,8 +1,8 @@
 # PEALD SiN Trench 3D Modeling - P41 (SiH₂I₂) Diffusion & Adsorption
 
 ## Project Focus (Only Two Things)
-1. **DFT/MD → Sticking Coefficient (SC)**: P41 on different surface terminations (NH₂, NH, Si-N-Si, Si≡N, Si-H)
-2. **DSMC + KMC → Diffusion & Coverage**: P41 transport via Knudsen diffusion into AR 5-10 trench, surface coverage vs depth
+1. **DFT/MD → Sticking Coefficient (SC)**: P41 on different surface terminations (NH₂, NH, Si-N-Si, Si-H)
+2. **DSMC + KMC → Diffusion & Coverage**: P41 transport via Knudsen diffusion into AR 10 trench, surface coverage vs depth
 
 ---
 ## Reactor & Process Conditions
@@ -22,26 +22,27 @@
 ## 3D Trench Profile (Fixed Geometry)
 | Parameter | Value |
 |-----------|-------|
-| Opening CD | 15 nm |
-| Depth | 150 nm |
-| Bottom Width | 100-200 nm (tapered) |
-| Aspect Ratio | 7.5-10 (150/15 to 150/10) |
-| Sidewall Angle | ~87-89° (slight taper) |
+| Opening CD | 15 nm (Y direction) |
+| Depth | 150 nm (Z direction) |
+| Bottom Width | 5 nm (Y direction) |
+| Aspect Ratio | 10 (150/15) |
+| Sidewall Angle | 88.1° (symmetric taper, measured from horizontal) |
 
-**Profile Model**: 3D trench array, periodic in Y (trench length), symmetry in X (half-trench)
+**Profile Model**: 3D trench array, periodic in X (trench length), symmetry in Y (half-trench); Y-Z cross-section, Z positive downward
 
 ---
 ## Surface Termination States (Key Variable)
-| Recipe | Top Corner | Upper Sidewall | Mid Sidewall | Bottom |
-|--------|------------|----------------|--------------|--------|
-| **Depo Only** (high H₂) | NH₂ (0.5), NH (0.3), Si-H (0.2) | NH₂ (0.4), NH (0.3), Si-H (0.3) | NH (0.4), Si-N-Si (0.4), Si-H (0.2) | Si-N-Si (0.6), Si≡N (0.3), Si-H (0.1) |
-| **N₂ Inhib + Depo** | NH₂ (0.1), NH (0.1), Si-H (0.8) | NH₂ (0.1), NH (0.1), Si-H (0.8) | NH (0.2), Si-N-Si (0.5), Si-H (0.3) | Si-N-Si (0.7), Si≡N (0.2), Si-H (0.1) |
+| Case | Termination profile (continuous depth 0-150 nm) |
+|------|--------------------------------------------------|
+| **high_h2** (H₂ > 80 sccm) | NH₂, NH progressively decrease Z=0→150 nm; Si-N-Si constant; Si-H remainder |
+| **medium_low_h2** (10 < H₂ < 20 sccm) | NH₂, NH lower than high_h2 at Z=0, decrease with depth; Si-N-Si constant, higher than high_h2; Si-H remainder |
+| **high_h2_n2_inhibition** (H₂ > 80 sccm + N₂ inhibition) | Z=0-30 nm: NH₂/NH increase with depth, Si-N-Si decreases; Z=30-150 nm: matches high_h2 |
 
-*NHₓ density decreases top→bottom; N₂ inhibition flattens NHₓ gradient*
+Four species only: NH₂, NH, Si-N-Si, Si-H (Si≡N removed). Fractions sum to 1 at every depth.
 
 ---
 ## Physics Mechanisms to Capture
-1. **SC Dependence**: P41 SC high on NHₓ (chemisorption via Si-N bond), low on Si-N-Si/Si≡N/Si-H
+1. **SC Dependence**: P41 SC high on NHₓ (chemisorption via Si-N bond), low on Si-N-Si/Si-H
 2. **Flux Depletion**: High SC at top → precursor consumed before reaching bottom
 3. **Knudsen Diffusion**: λ ~ 100 nm at 20 Torr, Kn = λ/CD ≈ 6-10 >> 1 (free molecular flow)
 4. **N₂ Inhibition Effect**: Reduces top NHₓ → lowers SC → deeper penetration → better bottom coverage
@@ -51,7 +52,7 @@
 ## Simulation Workflow (Sequential Coupling)
 ```
 DFT (0 K, static)
-    ↓ SC(E_ads, barrier) on 5 surface terminations
+    ↓ SC(E_ads, barrier) on 4 surface terminations (NH₂, NH, Si-N-Si, Si-H)
 MD (723 K, dynamic, 1-5 ns)
     ↓ Validated SC(T, ion assist), physisorption on Si-I
 DSMC (Feature scale, Kn>>1, µs-ms)
@@ -63,7 +64,7 @@ KMC (Process scale, seconds-hours)
 ## Key Outputs
 | Output | Method | Use |
 |--------|--------|-----|
-| SC_P41(NH₂), SC_P41(NH), SC_P41(Si-N-Si), SC_P41(Si≡N), SC_P41(Si-H) | DFT/MD | Primary input |
+| SC_P41(NH₂), SC_P41(NH), SC_P41(Si-N-Si), SC_P41(Si-H) | DFT/MD | Primary input |
 | P41 flux vs depth z | DSMC | Transport profile |
 | Surface coverage θ(z, t_feed) | KMC | Conformality prediction |
 | Pinch-off time (cycles to closure) | KMC | Process window |
@@ -71,7 +72,7 @@ KMC (Process scale, seconds-hours)
 ---
 ## Directory Structure
 ```
-├── dft/           # DFT calculations: SC on 5 terminations
+├── dft/           # DFT calculations: SC on 4 terminations (NH₂, NH, Si-N-Si, Si-H)
 ├── md/            # MD validation: SC at 723K, ion assist, physisorption
 ├── dsmc/          # DSMC: Knudsen diffusion in 3D trench
 ├── kmc/           # KMC: surface diffusion + adsorption, coverage(z,t)

@@ -1,33 +1,27 @@
 {
   "cartesian": {
-    "x_min_nm": -5.0,
-    "x_max_nm": 20.0,
+    "x_min_nm": 0.0,
+    "x_max_nm": 110.0,
     "y_min_nm": 0.0,
-    "y_max_nm": 50.0,
-    "z_min_nm": -20.0,
-    "z_max_nm": 160.0,
-    "dx_nm": 2.0,
-    "dy_nm": 5.0,
+    "y_max_nm": 7.5,
+    "z_min_nm": -50.0,
+    "z_max_nm": 150.0,
+    "dx_nm": 5.0,
+    "dy_nm": 1.5,
     "dz_nm": 5.0,
-    "nx": 13,
-    "ny": 10,
-    "nz": 37,
-    "total_cells": 4810
+    "periodic_x": true,
+    "symmetry_y0": true
   },
   "trench_region": {
     "x_min_nm": 0.0,
-    "x_max_nm": 7.5,
+    "x_max_nm": 110.0,
     "y_min_nm": 0.0,
-    "y_max_nm": 50.0,
+    "y_max_nm": 7.5,
     "z_min_nm": 0.0,
     "z_max_nm": 150.0
   },
   "inlet_region": {
-    "z_min_nm": 160.0,
-    "z_max_nm": 180.0
-  },
-  "outlet_region": {
-    "z_min_nm": -20.0,
-    "z_max_nm": 0.0
+    "z_min_nm": 150.0,
+    "z_max_nm": 200.0
   }
 }

@@ -1,68 +1,4109 @@
 {
   "metadata": {
-    "lattice_constant_nm": 0.3,
-    "trench_depth_nm": 150,
-    "opening_cd_nm": 15,
-    "y_period_nm": 50
+    "depth_profile_nm": "0-150.0",
+    "n_depth_points": 151,
+    "dz_nm": 1.0,
+    "trench_depth_nm": 150.0,
+    "opening_cd_nm": 15.0,
+    "bottom_width_nm": 5.0,
+    "trench_length_x_nm": 110.0,
+    "x_period_nm": 110.0,
+    "y_period_nm": 48.0,
+    "species": [
+      "NH2",
+      "NH",
+      "Si-N-Si",
+      "Si-H"
+    ],
+    "case_keys": [
+      "high_h2",
+      "medium_low_h2",
+      "high_h2_n2_inhibition"
+    ]
   },
-  "depo_only": {
-    "0-20nm_depth": {
-      "NH2": 0.5,
-      "NH": 0.3,
-      "Si-H": 0.2,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    },
-    "20-60nm_depth": {
-      "NH2": 0.3,
-      "NH": 0.4,
-      "Si-H": 0.3,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    },
-    "60-100nm_depth": {
-      "NH2": 0.0,
-      "NH": 0.4,
-      "Si-H": 0.2,
-      "Si-N-Si": 0.4,
-      "Si≡N": 0.0
-    },
-    "100-150nm_depth": {
-      "NH2": 0.0,
-      "NH": 0.0,
-      "Si-H": 0.1,
-      "Si-N-Si": 0.6,
-      "Si≡N": 0.3
-    }
-  },
-  "n2_inhibition": {
-    "0-20nm_depth": {
-      "NH2": 0.1,
-      "NH": 0.1,
-      "Si-H": 0.8,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    },
-    "20-60nm_depth": {
-      "NH2": 0.1,
-      "NH": 0.1,
-      "Si-H": 0.8,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    },
-    "60-100nm_depth": {
-      "NH2": 0.1,
-      "NH": 0.1,
-      "Si-H": 0.8,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    },
-    "100-150nm_depth": {
-      "NH2": 0.1,
-      "NH": 0.1,
-      "Si-H": 0.8,
-      "Si-N-Si": 0.0,
-      "Si≡N": 0.0
-    }
+  "cases": {
+    "high_h2": [
+      {
+        "z_nm": 0.0,
+        "half_width_nm": 7.5,
+        "surface_area_nm2_per_nm_x": 8.5,
+        "NH2": 0.4,
+        "NH": 0.3,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.1
+      },
+      {
+        "z_nm": 1.0,
+        "half_width_nm": 7.4667,
+        "surface_area_nm2_per_nm_x": 8.4667,
+        "NH2": 0.397333,
+        "NH": 0.298,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.104667
+      },
+      {
+        "z_nm": 2.0,
+        "half_width_nm": 7.4333,
+        "surface_area_nm2_per_nm_x": 8.4333,
+        "NH2": 0.394667,
+        "NH": 0.296,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.109333
+      },
+      {
+        "z_nm": 3.0,
+        "half_width_nm": 7.4,
+        "surface_area_nm2_per_nm_x": 8.4,
+        "NH2": 0.392,
+        "NH": 0.294,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.114
+      },
+      {
+        "z_nm": 4.0,
+        "half_width_nm": 7.3667,
+        "surface_area_nm2_per_nm_x": 8.3667,
+        "NH2": 0.389333,
+        "NH": 0.292,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.118667
+      },
+      {
+        "z_nm": 5.0,
+        "half_width_nm": 7.3333,
+        "surface_area_nm2_per_nm_x": 8.3333,
+        "NH2": 0.386667,
+        "NH": 0.29,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.123333
+      },
+      {
+        "z_nm": 6.0,
+        "half_width_nm": 7.3,
+        "surface_area_nm2_per_nm_x": 8.3,
+        "NH2": 0.384,
+        "NH": 0.288,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.128
+      },
+      {
+        "z_nm": 7.0,
+        "half_width_nm": 7.2667,
+        "surface_area_nm2_per_nm_x": 8.2667,
+        "NH2": 0.381333,
+        "NH": 0.286,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.132667
+      },
+      {
+        "z_nm": 8.0,
+        "half_width_nm": 7.2333,
+        "surface_area_nm2_per_nm_x": 8.2333,
+        "NH2": 0.378667,
+        "NH": 0.284,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.137333
+      },
+      {
+        "z_nm": 9.0,
+        "half_width_nm": 7.2,
+        "surface_area_nm2_per_nm_x": 8.2,
+        "NH2": 0.376,
+        "NH": 0.282,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.142
+      },
+      {
+        "z_nm": 10.0,
+        "half_width_nm": 7.1667,
+        "surface_area_nm2_per_nm_x": 8.1667,
+        "NH2": 0.373333,
+        "NH": 0.28,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.146667
+      },
+      {
+        "z_nm": 11.0,
+        "half_width_nm": 7.1333,
+        "surface_area_nm2_per_nm_x": 8.1333,
+        "NH2": 0.370667,
+        "NH": 0.278,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.151333
+      },
+      {
+        "z_nm": 12.0,
+        "half_width_nm": 7.1,
+        "surface_area_nm2_per_nm_x": 8.1,
+        "NH2": 0.368,
+        "NH": 0.276,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.156
+      },
+      {
+        "z_nm": 13.0,
+        "half_width_nm": 7.0667,
+        "surface_area_nm2_per_nm_x": 8.0667,
+        "NH2": 0.365333,
+        "NH": 0.274,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.160667
+      },
+      {
+        "z_nm": 14.0,
+        "half_width_nm": 7.0333,
+        "surface_area_nm2_per_nm_x": 8.0333,
+        "NH2": 0.362667,
+        "NH": 0.272,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.165333
+      },
+      {
+        "z_nm": 15.0,
+        "half_width_nm": 7.0,
+        "surface_area_nm2_per_nm_x": 8.0,
+        "NH2": 0.36,
+        "NH": 0.27,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.17
+      },
+      {
+        "z_nm": 16.0,
+        "half_width_nm": 6.9667,
+        "surface_area_nm2_per_nm_x": 7.9667,
+        "NH2": 0.357333,
+        "NH": 0.268,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.174667
+      },
+      {
+        "z_nm": 17.0,
+        "half_width_nm": 6.9333,
+        "surface_area_nm2_per_nm_x": 7.9333,
+        "NH2": 0.354667,
+        "NH": 0.266,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.179333
+      },
+      {
+        "z_nm": 18.0,
+        "half_width_nm": 6.9,
+        "surface_area_nm2_per_nm_x": 7.9,
+        "NH2": 0.352,
+        "NH": 0.264,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.184
+      },
+      {
+        "z_nm": 19.0,
+        "half_width_nm": 6.8667,
+        "surface_area_nm2_per_nm_x": 7.8667,
+        "NH2": 0.349333,
+        "NH": 0.262,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.188667
+      },
+      {
+        "z_nm": 20.0,
+        "half_width_nm": 6.8333,
+        "surface_area_nm2_per_nm_x": 7.8333,
+        "NH2": 0.346667,
+        "NH": 0.26,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.193333
+      },
+      {
+        "z_nm": 21.0,
+        "half_width_nm": 6.8,
+        "surface_area_nm2_per_nm_x": 7.8,
+        "NH2": 0.344,
+        "NH": 0.258,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.198
+      },
+      {
+        "z_nm": 22.0,
+        "half_width_nm": 6.7667,
+        "surface_area_nm2_per_nm_x": 7.7667,
+        "NH2": 0.341333,
+        "NH": 0.256,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.202667
+      },
+      {
+        "z_nm": 23.0,
+        "half_width_nm": 6.7333,
+        "surface_area_nm2_per_nm_x": 7.7333,
+        "NH2": 0.338667,
+        "NH": 0.254,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.207333
+      },
+      {
+        "z_nm": 24.0,
+        "half_width_nm": 6.7,
+        "surface_area_nm2_per_nm_x": 7.7,
+        "NH2": 0.336,
+        "NH": 0.252,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.212
+      },
+      {
+        "z_nm": 25.0,
+        "half_width_nm": 6.6667,
+        "surface_area_nm2_per_nm_x": 7.6667,
+        "NH2": 0.333333,
+        "NH": 0.25,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.216667
+      },
+      {
+        "z_nm": 26.0,
+        "half_width_nm": 6.6333,
+        "surface_area_nm2_per_nm_x": 7.6333,
+        "NH2": 0.330667,
+        "NH": 0.248,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.221333
+      },
+      {
+        "z_nm": 27.0,
+        "half_width_nm": 6.6,
+        "surface_area_nm2_per_nm_x": 7.6,
+        "NH2": 0.328,
+        "NH": 0.246,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.226
+      },
+      {
+        "z_nm": 28.0,
+        "half_width_nm": 6.5667,
+        "surface_area_nm2_per_nm_x": 7.5667,
+        "NH2": 0.325333,
+        "NH": 0.244,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.230667
+      },
+      {
+        "z_nm": 29.0,
+        "half_width_nm": 6.5333,
+        "surface_area_nm2_per_nm_x": 7.5333,
+        "NH2": 0.322667,
+        "NH": 0.242,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.235333
+      },
+      {
+        "z_nm": 30.0,
+        "half_width_nm": 6.5,
+        "surface_area_nm2_per_nm_x": 7.5,
+        "NH2": 0.32,
+        "NH": 0.24,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.24
+      },
+      {
+        "z_nm": 31.0,
+        "half_width_nm": 6.4667,
+        "surface_area_nm2_per_nm_x": 7.4667,
+        "NH2": 0.317333,
+        "NH": 0.238,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.244667
+      },
+      {
+        "z_nm": 32.0,
+        "half_width_nm": 6.4333,
+        "surface_area_nm2_per_nm_x": 7.4333,
+        "NH2": 0.314667,
+        "NH": 0.236,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.249333
+      },
+      {
+        "z_nm": 33.0,
+        "half_width_nm": 6.4,
+        "surface_area_nm2_per_nm_x": 7.4,
+        "NH2": 0.312,
+        "NH": 0.234,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.254
+      },
+      {
+        "z_nm": 34.0,
+        "half_width_nm": 6.3667,
+        "surface_area_nm2_per_nm_x": 7.3667,
+        "NH2": 0.309333,
+        "NH": 0.232,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.258667
+      },
+      {
+        "z_nm": 35.0,
+        "half_width_nm": 6.3333,
+        "surface_area_nm2_per_nm_x": 7.3333,
+        "NH2": 0.306667,
+        "NH": 0.23,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.263333
+      },
+      {
+        "z_nm": 36.0,
+        "half_width_nm": 6.3,
+        "surface_area_nm2_per_nm_x": 7.3,
+        "NH2": 0.304,
+        "NH": 0.228,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.268
+      },
+      {
+        "z_nm": 37.0,
+        "half_width_nm": 6.2667,
+        "surface_area_nm2_per_nm_x": 7.2667,
+        "NH2": 0.301333,
+        "NH": 0.226,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.272667
+      },
+      {
+        "z_nm": 38.0,
+        "half_width_nm": 6.2333,
+        "surface_area_nm2_per_nm_x": 7.2333,
+        "NH2": 0.298667,
+        "NH": 0.224,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.277333
+      },
+      {
+        "z_nm": 39.0,
+        "half_width_nm": 6.2,
+        "surface_area_nm2_per_nm_x": 7.2,
+        "NH2": 0.296,
+        "NH": 0.222,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.282
+      },
+      {
+        "z_nm": 40.0,
+        "half_width_nm": 6.1667,
+        "surface_area_nm2_per_nm_x": 7.1667,
+        "NH2": 0.293333,
+        "NH": 0.22,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.286667
+      },
+      {
+        "z_nm": 41.0,
+        "half_width_nm": 6.1333,
+        "surface_area_nm2_per_nm_x": 7.1333,
+        "NH2": 0.290667,
+        "NH": 0.218,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.291333
+      },
+      {
+        "z_nm": 42.0,
+        "half_width_nm": 6.1,
+        "surface_area_nm2_per_nm_x": 7.1,
+        "NH2": 0.288,
+        "NH": 0.216,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.296
+      },
+      {
+        "z_nm": 43.0,
+        "half_width_nm": 6.0667,
+        "surface_area_nm2_per_nm_x": 7.0667,
+        "NH2": 0.285333,
+        "NH": 0.214,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.300667
+      },
+      {
+        "z_nm": 44.0,
+        "half_width_nm": 6.0333,
+        "surface_area_nm2_per_nm_x": 7.0333,
+        "NH2": 0.282667,
+        "NH": 0.212,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.305333
+      },
+      {
+        "z_nm": 45.0,
+        "half_width_nm": 6.0,
+        "surface_area_nm2_per_nm_x": 7.0,
+        "NH2": 0.28,
+        "NH": 0.21,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.31
+      },
+      {
+        "z_nm": 46.0,
+        "half_width_nm": 5.9667,
+        "surface_area_nm2_per_nm_x": 6.9667,
+        "NH2": 0.277333,
+        "NH": 0.208,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.314667
+      },
+      {
+        "z_nm": 47.0,
+        "half_width_nm": 5.9333,
+        "surface_area_nm2_per_nm_x": 6.9333,
+        "NH2": 0.274667,
+        "NH": 0.206,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.319333
+      },
+      {
+        "z_nm": 48.0,
+        "half_width_nm": 5.9,
+        "surface_area_nm2_per_nm_x": 6.9,
+        "NH2": 0.272,
+        "NH": 0.204,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.324
+      },
+      {
+        "z_nm": 49.0,
+        "half_width_nm": 5.8667,
+        "surface_area_nm2_per_nm_x": 6.8667,
+        "NH2": 0.269333,
+        "NH": 0.202,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.328667
+      },
+      {
+        "z_nm": 50.0,
+        "half_width_nm": 5.8333,
+        "surface_area_nm2_per_nm_x": 6.8333,
+        "NH2": 0.266667,
+        "NH": 0.2,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.333333
+      },
+      {
+        "z_nm": 51.0,
+        "half_width_nm": 5.8,
+        "surface_area_nm2_per_nm_x": 6.8,
+        "NH2": 0.264,
+        "NH": 0.198,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.338
+      },
+      {
+        "z_nm": 52.0,
+        "half_width_nm": 5.7667,
+        "surface_area_nm2_per_nm_x": 6.7667,
+        "NH2": 0.261333,
+        "NH": 0.196,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.342667
+      },
+      {
+        "z_nm": 53.0,
+        "half_width_nm": 5.7333,
+        "surface_area_nm2_per_nm_x": 6.7333,
+        "NH2": 0.258667,
+        "NH": 0.194,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.347333
+      },
+      {
+        "z_nm": 54.0,
+        "half_width_nm": 5.7,
+        "surface_area_nm2_per_nm_x": 6.7,
+        "NH2": 0.256,
+        "NH": 0.192,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.352
+      },
+      {
+        "z_nm": 55.0,
+        "half_width_nm": 5.6667,
+        "surface_area_nm2_per_nm_x": 6.6667,
+        "NH2": 0.253333,
+        "NH": 0.19,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.356667
+      },
+      {
+        "z_nm": 56.0,
+        "half_width_nm": 5.6333,
+        "surface_area_nm2_per_nm_x": 6.6333,
+        "NH2": 0.250667,
+        "NH": 0.188,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.361333
+      },
+      {
+        "z_nm": 57.0,
+        "half_width_nm": 5.6,
+        "surface_area_nm2_per_nm_x": 6.6,
+        "NH2": 0.248,
+        "NH": 0.186,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.366
+      },
+      {
+        "z_nm": 58.0,
+        "half_width_nm": 5.5667,
+        "surface_area_nm2_per_nm_x": 6.5667,
+        "NH2": 0.245333,
+        "NH": 0.184,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.370667
+      },
+      {
+        "z_nm": 59.0,
+        "half_width_nm": 5.5333,
+        "surface_area_nm2_per_nm_x": 6.5333,
+        "NH2": 0.242667,
+        "NH": 0.182,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.375333
+      },
+      {
+        "z_nm": 60.0,
+        "half_width_nm": 5.5,
+        "surface_area_nm2_per_nm_x": 6.5,
+        "NH2": 0.24,
+        "NH": 0.18,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.38
+      },
+      {
+        "z_nm": 61.0,
+        "half_width_nm": 5.4667,
+        "surface_area_nm2_per_nm_x": 6.4667,
+        "NH2": 0.237333,
+        "NH": 0.178,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.384667
+      },
+      {
+        "z_nm": 62.0,
+        "half_width_nm": 5.4333,
+        "surface_area_nm2_per_nm_x": 6.4333,
+        "NH2": 0.234667,
+        "NH": 0.176,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.389333
+      },
+      {
+        "z_nm": 63.0,
+        "half_width_nm": 5.4,
+        "surface_area_nm2_per_nm_x": 6.4,
+        "NH2": 0.232,
+        "NH": 0.174,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.394
+      },
+      {
+        "z_nm": 64.0,
+        "half_width_nm": 5.3667,
+        "surface_area_nm2_per_nm_x": 6.3667,
+        "NH2": 0.229333,
+        "NH": 0.172,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.398667
+      },
+      {
+        "z_nm": 65.0,
+        "half_width_nm": 5.3333,
+        "surface_area_nm2_per_nm_x": 6.3333,
+        "NH2": 0.226667,
+        "NH": 0.17,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.403333
+      },
+      {
+        "z_nm": 66.0,
+        "half_width_nm": 5.3,
+        "surface_area_nm2_per_nm_x": 6.3,
+        "NH2": 0.224,
+        "NH": 0.168,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.408
+      },
+      {
+        "z_nm": 67.0,
+        "half_width_nm": 5.2667,
+        "surface_area_nm2_per_nm_x": 6.2667,
+        "NH2": 0.221333,
+        "NH": 0.166,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.412667
+      },
+      {
+        "z_nm": 68.0,
+        "half_width_nm": 5.2333,
+        "surface_area_nm2_per_nm_x": 6.2333,
+        "NH2": 0.218667,
+        "NH": 0.164,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.417333
+      },
+      {
+        "z_nm": 69.0,
+        "half_width_nm": 5.2,
+        "surface_area_nm2_per_nm_x": 6.2,
+        "NH2": 0.216,
+        "NH": 0.162,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.422
+      },
+      {
+        "z_nm": 70.0,
+        "half_width_nm": 5.1667,
+        "surface_area_nm2_per_nm_x": 6.1667,
+        "NH2": 0.213333,
+        "NH": 0.16,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.426667
+      },
+      {
+        "z_nm": 71.0,
+        "half_width_nm": 5.1333,
+        "surface_area_nm2_per_nm_x": 6.1333,
+        "NH2": 0.210667,
+        "NH": 0.158,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.431333
+      },
+      {
+        "z_nm": 72.0,
+        "half_width_nm": 5.1,
+        "surface_area_nm2_per_nm_x": 6.1,
+        "NH2": 0.208,
+        "NH": 0.156,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.436
+      },
+      {
+        "z_nm": 73.0,
+        "half_width_nm": 5.0667,
+        "surface_area_nm2_per_nm_x": 6.0667,
+        "NH2": 0.205333,
+        "NH": 0.154,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.440667
+      },
+      {
+        "z_nm": 74.0,
+        "half_width_nm": 5.0333,
+        "surface_area_nm2_per_nm_x": 6.0333,
+        "NH2": 0.202667,
+        "NH": 0.152,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.445333
+      },
+      {
+        "z_nm": 75.0,
+        "half_width_nm": 5.0,
+        "surface_area_nm2_per_nm_x": 6.0,
+        "NH2": 0.2,
+        "NH": 0.15,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.45
+      },
+      {
+        "z_nm": 76.0,
+        "half_width_nm": 4.9667,
+        "surface_area_nm2_per_nm_x": 5.9667,
+        "NH2": 0.197333,
+        "NH": 0.148,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.454667
+      },
+      {
+        "z_nm": 77.0,
+        "half_width_nm": 4.9333,
+        "surface_area_nm2_per_nm_x": 5.9333,
+        "NH2": 0.194667,
+        "NH": 0.146,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.459333
+      },
+      {
+        "z_nm": 78.0,
+        "half_width_nm": 4.9,
+        "surface_area_nm2_per_nm_x": 5.9,
+        "NH2": 0.192,
+        "NH": 0.144,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.464
+      },
+      {
+        "z_nm": 79.0,
+        "half_width_nm": 4.8667,
+        "surface_area_nm2_per_nm_x": 5.8667,
+        "NH2": 0.189333,
+        "NH": 0.142,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.468667
+      },
+      {
+        "z_nm": 80.0,
+        "half_width_nm": 4.8333,
+        "surface_area_nm2_per_nm_x": 5.8333,
+        "NH2": 0.186667,
+        "NH": 0.14,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.473333
+      },
+      {
+        "z_nm": 81.0,
+        "half_width_nm": 4.8,
+        "surface_area_nm2_per_nm_x": 5.8,
+        "NH2": 0.184,
+        "NH": 0.138,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.478
+      },
+      {
+        "z_nm": 82.0,
+        "half_width_nm": 4.7667,
+        "surface_area_nm2_per_nm_x": 5.7667,
+        "NH2": 0.181333,
+        "NH": 0.136,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.482667
+      },
+      {
+        "z_nm": 83.0,
+        "half_width_nm": 4.7333,
+        "surface_area_nm2_per_nm_x": 5.7333,
+        "NH2": 0.178667,
+        "NH": 0.134,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.487333
+      },
+      {
+        "z_nm": 84.0,
+        "half_width_nm": 4.7,
+        "surface_area_nm2_per_nm_x": 5.7,
+        "NH2": 0.176,
+        "NH": 0.132,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.492
+      },
+      {
+        "z_nm": 85.0,
+        "half_width_nm": 4.6667,
+        "surface_area_nm2_per_nm_x": 5.6667,
+        "NH2": 0.173333,
+        "NH": 0.13,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.496667
+      },
+      {
+        "z_nm": 86.0,
+        "half_width_nm": 4.6333,
+        "surface_area_nm2_per_nm_x": 5.6333,
+        "NH2": 0.170667,
+        "NH": 0.128,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.501333
+      },
+      {
+        "z_nm": 87.0,
+        "half_width_nm": 4.6,
+        "surface_area_nm2_per_nm_x": 5.6,
+        "NH2": 0.168,
+        "NH": 0.126,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.506
+      },
+      {
+        "z_nm": 88.0,
+        "half_width_nm": 4.5667,
+        "surface_area_nm2_per_nm_x": 5.5667,
+        "NH2": 0.165333,
+        "NH": 0.124,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.510667
+      },
+      {
+        "z_nm": 89.0,
+        "half_width_nm": 4.5333,
+        "surface_area_nm2_per_nm_x": 5.5333,
+        "NH2": 0.162667,
+        "NH": 0.122,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.515333
+      },
+      {
+        "z_nm": 90.0,
+        "half_width_nm": 4.5,
+        "surface_area_nm2_per_nm_x": 5.5,
+        "NH2": 0.16,
+        "NH": 0.12,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.52
+      },
+      {
+        "z_nm": 91.0,
+        "half_width_nm": 4.4667,
+        "surface_area_nm2_per_nm_x": 5.4667,
+        "NH2": 0.157333,
+        "NH": 0.118,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.524667
+      },
+      {
+        "z_nm": 92.0,
+        "half_width_nm": 4.4333,
+        "surface_area_nm2_per_nm_x": 5.4333,
+        "NH2": 0.154667,
+        "NH": 0.116,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.529333
+      },
+      {
+        "z_nm": 93.0,
+        "half_width_nm": 4.4,
+        "surface_area_nm2_per_nm_x": 5.4,
+        "NH2": 0.152,
+        "NH": 0.114,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.534
+      },
+      {
+        "z_nm": 94.0,
+        "half_width_nm": 4.3667,
+        "surface_area_nm2_per_nm_x": 5.3667,
+        "NH2": 0.149333,
+        "NH": 0.112,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.538667
+      },
+      {
+        "z_nm": 95.0,
+        "half_width_nm": 4.3333,
+        "surface_area_nm2_per_nm_x": 5.3333,
+        "NH2": 0.146667,
+        "NH": 0.11,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.543333
+      },
+      {
+        "z_nm": 96.0,
+        "half_width_nm": 4.3,
+        "surface_area_nm2_per_nm_x": 5.3,
+        "NH2": 0.144,
+        "NH": 0.108,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.548
+      },
+      {
+        "z_nm": 97.0,
+        "half_width_nm": 4.2667,
+        "surface_area_nm2_per_nm_x": 5.2667,
+        "NH2": 0.141333,
+        "NH": 0.106,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.552667
+      },
+      {
+        "z_nm": 98.0,
+        "half_width_nm": 4.2333,
+        "surface_area_nm2_per_nm_x": 5.2333,
+        "NH2": 0.138667,
+        "NH": 0.104,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.557333
+      },
+      {
+        "z_nm": 99.0,
+        "half_width_nm": 4.2,
+        "surface_area_nm2_per_nm_x": 5.2,
+        "NH2": 0.136,
+        "NH": 0.102,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.562
+      },
+      {
+        "z_nm": 100.0,
+        "half_width_nm": 4.1667,
+        "surface_area_nm2_per_nm_x": 5.1667,
+        "NH2": 0.133333,
+        "NH": 0.1,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.566667
+      },
+      {
+        "z_nm": 101.0,
+        "half_width_nm": 4.1333,
+        "surface_area_nm2_per_nm_x": 5.1333,
+        "NH2": 0.130667,
+        "NH": 0.098,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.571333
+      },
+      {
+        "z_nm": 102.0,
+        "half_width_nm": 4.1,
+        "surface_area_nm2_per_nm_x": 5.1,
+        "NH2": 0.128,
+        "NH": 0.096,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.576
+      },
+      {
+        "z_nm": 103.0,
+        "half_width_nm": 4.0667,
+        "surface_area_nm2_per_nm_x": 5.0667,
+        "NH2": 0.125333,
+        "NH": 0.094,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.580667
+      },
+      {
+        "z_nm": 104.0,
+        "half_width_nm": 4.0333,
+        "surface_area_nm2_per_nm_x": 5.0333,
+        "NH2": 0.122667,
+        "NH": 0.092,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.585333
+      },
+      {
+        "z_nm": 105.0,
+        "half_width_nm": 4.0,
+        "surface_area_nm2_per_nm_x": 5.0,
+        "NH2": 0.12,
+        "NH": 0.09,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.59
+      },
+      {
+        "z_nm": 106.0,
+        "half_width_nm": 3.9667,
+        "surface_area_nm2_per_nm_x": 4.9667,
+        "NH2": 0.117333,
+        "NH": 0.088,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.594667
+      },
+      {
+        "z_nm": 107.0,
+        "half_width_nm": 3.9333,
+        "surface_area_nm2_per_nm_x": 4.9333,
+        "NH2": 0.114667,
+        "NH": 0.086,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.599333
+      },
+      {
+        "z_nm": 108.0,
+        "half_width_nm": 3.9,
+        "surface_area_nm2_per_nm_x": 4.9,
+        "NH2": 0.112,
+        "NH": 0.084,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.604
+      },
+      {
+        "z_nm": 109.0,
+        "half_width_nm": 3.8667,
+        "surface_area_nm2_per_nm_x": 4.8667,
+        "NH2": 0.109333,
+        "NH": 0.082,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.608667
+      },
+      {
+        "z_nm": 110.0,
+        "half_width_nm": 3.8333,
+        "surface_area_nm2_per_nm_x": 4.8333,
+        "NH2": 0.106667,
+        "NH": 0.08,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.613333
+      },
+      {
+        "z_nm": 111.0,
+        "half_width_nm": 3.8,
+        "surface_area_nm2_per_nm_x": 4.8,
+        "NH2": 0.104,
+        "NH": 0.078,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.618
+      },
+      {
+        "z_nm": 112.0,
+        "half_width_nm": 3.7667,
+        "surface_area_nm2_per_nm_x": 4.7667,
+        "NH2": 0.101333,
+        "NH": 0.076,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.622667
+      },
+      {
+        "z_nm": 113.0,
+        "half_width_nm": 3.7333,
+        "surface_area_nm2_per_nm_x": 4.7333,
+        "NH2": 0.098667,
+        "NH": 0.074,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.627333
+      },
+      {
+        "z_nm": 114.0,
+        "half_width_nm": 3.7,
+        "surface_area_nm2_per_nm_x": 4.7,
+        "NH2": 0.096,
+        "NH": 0.072,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.632
+      },
+      {
+        "z_nm": 115.0,
+        "half_width_nm": 3.6667,
+        "surface_area_nm2_per_nm_x": 4.6667,
+        "NH2": 0.093333,
+        "NH": 0.07,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.636667
+      },
+      {
+        "z_nm": 116.0,
+        "half_width_nm": 3.6333,
+        "surface_area_nm2_per_nm_x": 4.6333,
+        "NH2": 0.090667,
+        "NH": 0.068,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.641333
+      },
+      {
+        "z_nm": 117.0,
+        "half_width_nm": 3.6,
+        "surface_area_nm2_per_nm_x": 4.6,
+        "NH2": 0.088,
+        "NH": 0.066,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.646
+      },
+      {
+        "z_nm": 118.0,
+        "half_width_nm": 3.5667,
+        "surface_area_nm2_per_nm_x": 4.5667,
+        "NH2": 0.085333,
+        "NH": 0.064,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.650667
+      },
+      {
+        "z_nm": 119.0,
+        "half_width_nm": 3.5333,
+        "surface_area_nm2_per_nm_x": 4.5333,
+        "NH2": 0.082667,
+        "NH": 0.062,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.655333
+      },
+      {
+        "z_nm": 120.0,
+        "half_width_nm": 3.5,
+        "surface_area_nm2_per_nm_x": 4.5,
+        "NH2": 0.08,
+        "NH": 0.06,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.66
+      },
+      {
+        "z_nm": 121.0,
+        "half_width_nm": 3.4667,
+        "surface_area_nm2_per_nm_x": 4.4667,
+        "NH2": 0.077333,
+        "NH": 0.058,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.664667
+      },
+      {
+        "z_nm": 122.0,
+        "half_width_nm": 3.4333,
+        "surface_area_nm2_per_nm_x": 4.4333,
+        "NH2": 0.074667,
+        "NH": 0.056,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.669333
+      },
+      {
+        "z_nm": 123.0,
+        "half_width_nm": 3.4,
+        "surface_area_nm2_per_nm_x": 4.4,
+        "NH2": 0.072,
+        "NH": 0.054,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.674
+      },
+      {
+        "z_nm": 124.0,
+        "half_width_nm": 3.3667,
+        "surface_area_nm2_per_nm_x": 4.3667,
+        "NH2": 0.069333,
+        "NH": 0.052,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.678667
+      },
+      {
+        "z_nm": 125.0,
+        "half_width_nm": 3.3333,
+        "surface_area_nm2_per_nm_x": 4.3333,
+        "NH2": 0.066667,
+        "NH": 0.05,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.683333
+      },
+      {
+        "z_nm": 126.0,
+        "half_width_nm": 3.3,
+        "surface_area_nm2_per_nm_x": 4.3,
+        "NH2": 0.064,
+        "NH": 0.048,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.688
+      },
+      {
+        "z_nm": 127.0,
+        "half_width_nm": 3.2667,
+        "surface_area_nm2_per_nm_x": 4.2667,
+        "NH2": 0.061333,
+        "NH": 0.046,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.692667
+      },
+      {
+        "z_nm": 128.0,
+        "half_width_nm": 3.2333,
+        "surface_area_nm2_per_nm_x": 4.2333,
+        "NH2": 0.058667,
+        "NH": 0.044,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.697333
+      },
+      {
+        "z_nm": 129.0,
+        "half_width_nm": 3.2,
+        "surface_area_nm2_per_nm_x": 4.2,
+        "NH2": 0.056,
+        "NH": 0.042,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.702
+      },
+      {
+        "z_nm": 130.0,
+        "half_width_nm": 3.1667,
+        "surface_area_nm2_per_nm_x": 4.1667,
+        "NH2": 0.053333,
+        "NH": 0.04,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.706667
+      },
+      {
+        "z_nm": 131.0,
+        "half_width_nm": 3.1333,
+        "surface_area_nm2_per_nm_x": 4.1333,
+        "NH2": 0.050667,
+        "NH": 0.038,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.711333
+      },
+      {
+        "z_nm": 132.0,
+        "half_width_nm": 3.1,
+        "surface_area_nm2_per_nm_x": 4.1,
+        "NH2": 0.048,
+        "NH": 0.036,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.716
+      },
+      {
+        "z_nm": 133.0,
+        "half_width_nm": 3.0667,
+        "surface_area_nm2_per_nm_x": 4.0667,
+        "NH2": 0.045333,
+        "NH": 0.034,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.720667
+      },
+      {
+        "z_nm": 134.0,
+        "half_width_nm": 3.0333,
+        "surface_area_nm2_per_nm_x": 4.0333,
+        "NH2": 0.042667,
+        "NH": 0.032,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.725333
+      },
+      {
+        "z_nm": 135.0,
+        "half_width_nm": 3.0,
+        "surface_area_nm2_per_nm_x": 4.0,
+        "NH2": 0.04,
+        "NH": 0.03,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.73
+      },
+      {
+        "z_nm": 136.0,
+        "half_width_nm": 2.9667,
+        "surface_area_nm2_per_nm_x": 3.9667,
+        "NH2": 0.037333,
+        "NH": 0.028,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.734667
+      },
+      {
+        "z_nm": 137.0,
+        "half_width_nm": 2.9333,
+        "surface_area_nm2_per_nm_x": 3.9333,
+        "NH2": 0.034667,
+        "NH": 0.026,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.739333
+      },
+      {
+        "z_nm": 138.0,
+        "half_width_nm": 2.9,
+        "surface_area_nm2_per_nm_x": 3.9,
+        "NH2": 0.032,
+        "NH": 0.024,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.744
+      },
+      {
+        "z_nm": 139.0,
+        "half_width_nm": 2.8667,
+        "surface_area_nm2_per_nm_x": 3.8667,
+        "NH2": 0.029333,
+        "NH": 0.022,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.748667
+      },
+      {
+        "z_nm": 140.0,
+        "half_width_nm": 2.8333,
+        "surface_area_nm2_per_nm_x": 3.8333,
+        "NH2": 0.026667,
+        "NH": 0.02,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.753333
+      },
+      {
+        "z_nm": 141.0,
+        "half_width_nm": 2.8,
+        "surface_area_nm2_per_nm_x": 3.8,
+        "NH2": 0.024,
+        "NH": 0.018,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.758
+      },
+      {
+        "z_nm": 142.0,
+        "half_width_nm": 2.7667,
+        "surface_area_nm2_per_nm_x": 3.7667,
+        "NH2": 0.021333,
+        "NH": 0.016,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.762667
+      },
+      {
+        "z_nm": 143.0,
+        "half_width_nm": 2.7333,
+        "surface_area_nm2_per_nm_x": 3.7333,
+        "NH2": 0.018667,
+        "NH": 0.014,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.767333
+      },
+      {
+        "z_nm": 144.0,
+        "half_width_nm": 2.7,
+        "surface_area_nm2_per_nm_x": 3.7,
+        "NH2": 0.016,
+        "NH": 0.012,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.772
+      },
+      {
+        "z_nm": 145.0,
+        "half_width_nm": 2.6667,
+        "surface_area_nm2_per_nm_x": 3.6667,
+        "NH2": 0.013333,
+        "NH": 0.01,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.776667
+      },
+      {
+        "z_nm": 146.0,
+        "half_width_nm": 2.6333,
+        "surface_area_nm2_per_nm_x": 3.6333,
+        "NH2": 0.010667,
+        "NH": 0.008,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.781333
+      },
+      {
+        "z_nm": 147.0,
+        "half_width_nm": 2.6,
+        "surface_area_nm2_per_nm_x": 3.6,
+        "NH2": 0.008,
+        "NH": 0.006,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.786
+      },
+      {
+        "z_nm": 148.0,
+        "half_width_nm": 2.5667,
+        "surface_area_nm2_per_nm_x": 3.5667,
+        "NH2": 0.005333,
+        "NH": 0.004,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.790667
+      },
+      {
+        "z_nm": 149.0,
+        "half_width_nm": 2.5333,
+        "surface_area_nm2_per_nm_x": 3.5333,
+        "NH2": 0.002667,
+        "NH": 0.002,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.795333
+      },
+      {
+        "z_nm": 150.0,
+        "half_width_nm": 2.5,
+        "surface_area_nm2_per_nm_x": 3.5,
+        "NH2": 0.0,
+        "NH": 0.0,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.8
+      }
+    ],
+    "medium_low_h2": [
+      {
+        "z_nm": 0.0,
+        "half_width_nm": 7.5,
+        "surface_area_nm2_per_nm_x": 8.5,
+        "NH2": 0.2,
+        "NH": 0.15,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.2
+      },
+      {
+        "z_nm": 1.0,
+        "half_width_nm": 7.4667,
+        "surface_area_nm2_per_nm_x": 8.4667,
+        "NH2": 0.198667,
+        "NH": 0.149,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.202333
+      },
+      {
+        "z_nm": 2.0,
+        "half_width_nm": 7.4333,
+        "surface_area_nm2_per_nm_x": 8.4333,
+        "NH2": 0.197333,
+        "NH": 0.148,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.204667
+      },
+      {
+        "z_nm": 3.0,
+        "half_width_nm": 7.4,
+        "surface_area_nm2_per_nm_x": 8.4,
+        "NH2": 0.196,
+        "NH": 0.147,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.207
+      },
+      {
+        "z_nm": 4.0,
+        "half_width_nm": 7.3667,
+        "surface_area_nm2_per_nm_x": 8.3667,
+        "NH2": 0.194667,
+        "NH": 0.146,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.209333
+      },
+      {
+        "z_nm": 5.0,
+        "half_width_nm": 7.3333,
+        "surface_area_nm2_per_nm_x": 8.3333,
+        "NH2": 0.193333,
+        "NH": 0.145,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.211667
+      },
+      {
+        "z_nm": 6.0,
+        "half_width_nm": 7.3,
+        "surface_area_nm2_per_nm_x": 8.3,
+        "NH2": 0.192,
+        "NH": 0.144,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.214
+      },
+      {
+        "z_nm": 7.0,
+        "half_width_nm": 7.2667,
+        "surface_area_nm2_per_nm_x": 8.2667,
+        "NH2": 0.190667,
+        "NH": 0.143,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.216333
+      },
+      {
+        "z_nm": 8.0,
+        "half_width_nm": 7.2333,
+        "surface_area_nm2_per_nm_x": 8.2333,
+        "NH2": 0.189333,
+        "NH": 0.142,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.218667
+      },
+      {
+        "z_nm": 9.0,
+        "half_width_nm": 7.2,
+        "surface_area_nm2_per_nm_x": 8.2,
+        "NH2": 0.188,
+        "NH": 0.141,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.221
+      },
+      {
+        "z_nm": 10.0,
+        "half_width_nm": 7.1667,
+        "surface_area_nm2_per_nm_x": 8.1667,
+        "NH2": 0.186667,
+        "NH": 0.14,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.223333
+      },
+      {
+        "z_nm": 11.0,
+        "half_width_nm": 7.1333,
+        "surface_area_nm2_per_nm_x": 8.1333,
+        "NH2": 0.185333,
+        "NH": 0.139,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.225667
+      },
+      {
+        "z_nm": 12.0,
+        "half_width_nm": 7.1,
+        "surface_area_nm2_per_nm_x": 8.1,
+        "NH2": 0.184,
+        "NH": 0.138,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.228
+      },
+      {
+        "z_nm": 13.0,
+        "half_width_nm": 7.0667,
+        "surface_area_nm2_per_nm_x": 8.0667,
+        "NH2": 0.182667,
+        "NH": 0.137,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.230333
+      },
+      {
+        "z_nm": 14.0,
+        "half_width_nm": 7.0333,
+        "surface_area_nm2_per_nm_x": 8.0333,
+        "NH2": 0.181333,
+        "NH": 0.136,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.232667
+      },
+      {
+        "z_nm": 15.0,
+        "half_width_nm": 7.0,
+        "surface_area_nm2_per_nm_x": 8.0,
+        "NH2": 0.18,
+        "NH": 0.135,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.235
+      },
+      {
+        "z_nm": 16.0,
+        "half_width_nm": 6.9667,
+        "surface_area_nm2_per_nm_x": 7.9667,
+        "NH2": 0.178667,
+        "NH": 0.134,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.237333
+      },
+      {
+        "z_nm": 17.0,
+        "half_width_nm": 6.9333,
+        "surface_area_nm2_per_nm_x": 7.9333,
+        "NH2": 0.177333,
+        "NH": 0.133,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.239667
+      },
+      {
+        "z_nm": 18.0,
+        "half_width_nm": 6.9,
+        "surface_area_nm2_per_nm_x": 7.9,
+        "NH2": 0.176,
+        "NH": 0.132,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.242
+      },
+      {
+        "z_nm": 19.0,
+        "half_width_nm": 6.8667,
+        "surface_area_nm2_per_nm_x": 7.8667,
+        "NH2": 0.174667,
+        "NH": 0.131,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.244333
+      },
+      {
+        "z_nm": 20.0,
+        "half_width_nm": 6.8333,
+        "surface_area_nm2_per_nm_x": 7.8333,
+        "NH2": 0.173333,
+        "NH": 0.13,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.246667
+      },
+      {
+        "z_nm": 21.0,
+        "half_width_nm": 6.8,
+        "surface_area_nm2_per_nm_x": 7.8,
+        "NH2": 0.172,
+        "NH": 0.129,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.249
+      },
+      {
+        "z_nm": 22.0,
+        "half_width_nm": 6.7667,
+        "surface_area_nm2_per_nm_x": 7.7667,
+        "NH2": 0.170667,
+        "NH": 0.128,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.251333
+      },
+      {
+        "z_nm": 23.0,
+        "half_width_nm": 6.7333,
+        "surface_area_nm2_per_nm_x": 7.7333,
+        "NH2": 0.169333,
+        "NH": 0.127,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.253667
+      },
+      {
+        "z_nm": 24.0,
+        "half_width_nm": 6.7,
+        "surface_area_nm2_per_nm_x": 7.7,
+        "NH2": 0.168,
+        "NH": 0.126,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.256
+      },
+      {
+        "z_nm": 25.0,
+        "half_width_nm": 6.6667,
+        "surface_area_nm2_per_nm_x": 7.6667,
+        "NH2": 0.166667,
+        "NH": 0.125,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.258333
+      },
+      {
+        "z_nm": 26.0,
+        "half_width_nm": 6.6333,
+        "surface_area_nm2_per_nm_x": 7.6333,
+        "NH2": 0.165333,
+        "NH": 0.124,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.260667
+      },
+      {
+        "z_nm": 27.0,
+        "half_width_nm": 6.6,
+        "surface_area_nm2_per_nm_x": 7.6,
+        "NH2": 0.164,
+        "NH": 0.123,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.263
+      },
+      {
+        "z_nm": 28.0,
+        "half_width_nm": 6.5667,
+        "surface_area_nm2_per_nm_x": 7.5667,
+        "NH2": 0.162667,
+        "NH": 0.122,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.265333
+      },
+      {
+        "z_nm": 29.0,
+        "half_width_nm": 6.5333,
+        "surface_area_nm2_per_nm_x": 7.5333,
+        "NH2": 0.161333,
+        "NH": 0.121,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.267667
+      },
+      {
+        "z_nm": 30.0,
+        "half_width_nm": 6.5,
+        "surface_area_nm2_per_nm_x": 7.5,
+        "NH2": 0.16,
+        "NH": 0.12,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.27
+      },
+      {
+        "z_nm": 31.0,
+        "half_width_nm": 6.4667,
+        "surface_area_nm2_per_nm_x": 7.4667,
+        "NH2": 0.158667,
+        "NH": 0.119,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.272333
+      },
+      {
+        "z_nm": 32.0,
+        "half_width_nm": 6.4333,
+        "surface_area_nm2_per_nm_x": 7.4333,
+        "NH2": 0.157333,
+        "NH": 0.118,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.274667
+      },
+      {
+        "z_nm": 33.0,
+        "half_width_nm": 6.4,
+        "surface_area_nm2_per_nm_x": 7.4,
+        "NH2": 0.156,
+        "NH": 0.117,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.277
+      },
+      {
+        "z_nm": 34.0,
+        "half_width_nm": 6.3667,
+        "surface_area_nm2_per_nm_x": 7.3667,
+        "NH2": 0.154667,
+        "NH": 0.116,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.279333
+      },
+      {
+        "z_nm": 35.0,
+        "half_width_nm": 6.3333,
+        "surface_area_nm2_per_nm_x": 7.3333,
+        "NH2": 0.153333,
+        "NH": 0.115,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.281667
+      },
+      {
+        "z_nm": 36.0,
+        "half_width_nm": 6.3,
+        "surface_area_nm2_per_nm_x": 7.3,
+        "NH2": 0.152,
+        "NH": 0.114,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.284
+      },
+      {
+        "z_nm": 37.0,
+        "half_width_nm": 6.2667,
+        "surface_area_nm2_per_nm_x": 7.2667,
+        "NH2": 0.150667,
+        "NH": 0.113,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.286333
+      },
+      {
+        "z_nm": 38.0,
+        "half_width_nm": 6.2333,
+        "surface_area_nm2_per_nm_x": 7.2333,
+        "NH2": 0.149333,
+        "NH": 0.112,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.288667
+      },
+      {
+        "z_nm": 39.0,
+        "half_width_nm": 6.2,
+        "surface_area_nm2_per_nm_x": 7.2,
+        "NH2": 0.148,
+        "NH": 0.111,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.291
+      },
+      {
+        "z_nm": 40.0,
+        "half_width_nm": 6.1667,
+        "surface_area_nm2_per_nm_x": 7.1667,
+        "NH2": 0.146667,
+        "NH": 0.11,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.293333
+      },
+      {
+        "z_nm": 41.0,
+        "half_width_nm": 6.1333,
+        "surface_area_nm2_per_nm_x": 7.1333,
+        "NH2": 0.145333,
+        "NH": 0.109,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.295667
+      },
+      {
+        "z_nm": 42.0,
+        "half_width_nm": 6.1,
+        "surface_area_nm2_per_nm_x": 7.1,
+        "NH2": 0.144,
+        "NH": 0.108,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.298
+      },
+      {
+        "z_nm": 43.0,
+        "half_width_nm": 6.0667,
+        "surface_area_nm2_per_nm_x": 7.0667,
+        "NH2": 0.142667,
+        "NH": 0.107,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.300333
+      },
+      {
+        "z_nm": 44.0,
+        "half_width_nm": 6.0333,
+        "surface_area_nm2_per_nm_x": 7.0333,
+        "NH2": 0.141333,
+        "NH": 0.106,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.302667
+      },
+      {
+        "z_nm": 45.0,
+        "half_width_nm": 6.0,
+        "surface_area_nm2_per_nm_x": 7.0,
+        "NH2": 0.14,
+        "NH": 0.105,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.305
+      },
+      {
+        "z_nm": 46.0,
+        "half_width_nm": 5.9667,
+        "surface_area_nm2_per_nm_x": 6.9667,
+        "NH2": 0.138667,
+        "NH": 0.104,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.307333
+      },
+      {
+        "z_nm": 47.0,
+        "half_width_nm": 5.9333,
+        "surface_area_nm2_per_nm_x": 6.9333,
+        "NH2": 0.137333,
+        "NH": 0.103,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.309667
+      },
+      {
+        "z_nm": 48.0,
+        "half_width_nm": 5.9,
+        "surface_area_nm2_per_nm_x": 6.9,
+        "NH2": 0.136,
+        "NH": 0.102,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.312
+      },
+      {
+        "z_nm": 49.0,
+        "half_width_nm": 5.8667,
+        "surface_area_nm2_per_nm_x": 6.8667,
+        "NH2": 0.134667,
+        "NH": 0.101,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.314333
+      },
+      {
+        "z_nm": 50.0,
+        "half_width_nm": 5.8333,
+        "surface_area_nm2_per_nm_x": 6.8333,
+        "NH2": 0.133333,
+        "NH": 0.1,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.316667
+      },
+      {
+        "z_nm": 51.0,
+        "half_width_nm": 5.8,
+        "surface_area_nm2_per_nm_x": 6.8,
+        "NH2": 0.132,
+        "NH": 0.099,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.319
+      },
+      {
+        "z_nm": 52.0,
+        "half_width_nm": 5.7667,
+        "surface_area_nm2_per_nm_x": 6.7667,
+        "NH2": 0.130667,
+        "NH": 0.098,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.321333
+      },
+      {
+        "z_nm": 53.0,
+        "half_width_nm": 5.7333,
+        "surface_area_nm2_per_nm_x": 6.7333,
+        "NH2": 0.129333,
+        "NH": 0.097,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.323667
+      },
+      {
+        "z_nm": 54.0,
+        "half_width_nm": 5.7,
+        "surface_area_nm2_per_nm_x": 6.7,
+        "NH2": 0.128,
+        "NH": 0.096,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.326
+      },
+      {
+        "z_nm": 55.0,
+        "half_width_nm": 5.6667,
+        "surface_area_nm2_per_nm_x": 6.6667,
+        "NH2": 0.126667,
+        "NH": 0.095,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.328333
+      },
+      {
+        "z_nm": 56.0,
+        "half_width_nm": 5.6333,
+        "surface_area_nm2_per_nm_x": 6.6333,
+        "NH2": 0.125333,
+        "NH": 0.094,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.330667
+      },
+      {
+        "z_nm": 57.0,
+        "half_width_nm": 5.6,
+        "surface_area_nm2_per_nm_x": 6.6,
+        "NH2": 0.124,
+        "NH": 0.093,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.333
+      },
+      {
+        "z_nm": 58.0,
+        "half_width_nm": 5.5667,
+        "surface_area_nm2_per_nm_x": 6.5667,
+        "NH2": 0.122667,
+        "NH": 0.092,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.335333
+      },
+      {
+        "z_nm": 59.0,
+        "half_width_nm": 5.5333,
+        "surface_area_nm2_per_nm_x": 6.5333,
+        "NH2": 0.121333,
+        "NH": 0.091,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.337667
+      },
+      {
+        "z_nm": 60.0,
+        "half_width_nm": 5.5,
+        "surface_area_nm2_per_nm_x": 6.5,
+        "NH2": 0.12,
+        "NH": 0.09,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.34
+      },
+      {
+        "z_nm": 61.0,
+        "half_width_nm": 5.4667,
+        "surface_area_nm2_per_nm_x": 6.4667,
+        "NH2": 0.118667,
+        "NH": 0.089,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.342333
+      },
+      {
+        "z_nm": 62.0,
+        "half_width_nm": 5.4333,
+        "surface_area_nm2_per_nm_x": 6.4333,
+        "NH2": 0.117333,
+        "NH": 0.088,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.344667
+      },
+      {
+        "z_nm": 63.0,
+        "half_width_nm": 5.4,
+        "surface_area_nm2_per_nm_x": 6.4,
+        "NH2": 0.116,
+        "NH": 0.087,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.347
+      },
+      {
+        "z_nm": 64.0,
+        "half_width_nm": 5.3667,
+        "surface_area_nm2_per_nm_x": 6.3667,
+        "NH2": 0.114667,
+        "NH": 0.086,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.349333
+      },
+      {
+        "z_nm": 65.0,
+        "half_width_nm": 5.3333,
+        "surface_area_nm2_per_nm_x": 6.3333,
+        "NH2": 0.113333,
+        "NH": 0.085,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.351667
+      },
+      {
+        "z_nm": 66.0,
+        "half_width_nm": 5.3,
+        "surface_area_nm2_per_nm_x": 6.3,
+        "NH2": 0.112,
+        "NH": 0.084,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.354
+      },
+      {
+        "z_nm": 67.0,
+        "half_width_nm": 5.2667,
+        "surface_area_nm2_per_nm_x": 6.2667,
+        "NH2": 0.110667,
+        "NH": 0.083,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.356333
+      },
+      {
+        "z_nm": 68.0,
+        "half_width_nm": 5.2333,
+        "surface_area_nm2_per_nm_x": 6.2333,
+        "NH2": 0.109333,
+        "NH": 0.082,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.358667
+      },
+      {
+        "z_nm": 69.0,
+        "half_width_nm": 5.2,
+        "surface_area_nm2_per_nm_x": 6.2,
+        "NH2": 0.108,
+        "NH": 0.081,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.361
+      },
+      {
+        "z_nm": 70.0,
+        "half_width_nm": 5.1667,
+        "surface_area_nm2_per_nm_x": 6.1667,
+        "NH2": 0.106667,
+        "NH": 0.08,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.363333
+      },
+      {
+        "z_nm": 71.0,
+        "half_width_nm": 5.1333,
+        "surface_area_nm2_per_nm_x": 6.1333,
+        "NH2": 0.105333,
+        "NH": 0.079,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.365667
+      },
+      {
+        "z_nm": 72.0,
+        "half_width_nm": 5.1,
+        "surface_area_nm2_per_nm_x": 6.1,
+        "NH2": 0.104,
+        "NH": 0.078,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.368
+      },
+      {
+        "z_nm": 73.0,
+        "half_width_nm": 5.0667,
+        "surface_area_nm2_per_nm_x": 6.0667,
+        "NH2": 0.102667,
+        "NH": 0.077,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.370333
+      },
+      {
+        "z_nm": 74.0,
+        "half_width_nm": 5.0333,
+        "surface_area_nm2_per_nm_x": 6.0333,
+        "NH2": 0.101333,
+        "NH": 0.076,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.372667
+      },
+      {
+        "z_nm": 75.0,
+        "half_width_nm": 5.0,
+        "surface_area_nm2_per_nm_x": 6.0,
+        "NH2": 0.1,
+        "NH": 0.075,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.375
+      },
+      {
+        "z_nm": 76.0,
+        "half_width_nm": 4.9667,
+        "surface_area_nm2_per_nm_x": 5.9667,
+        "NH2": 0.098667,
+        "NH": 0.074,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.377333
+      },
+      {
+        "z_nm": 77.0,
+        "half_width_nm": 4.9333,
+        "surface_area_nm2_per_nm_x": 5.9333,
+        "NH2": 0.097333,
+        "NH": 0.073,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.379667
+      },
+      {
+        "z_nm": 78.0,
+        "half_width_nm": 4.9,
+        "surface_area_nm2_per_nm_x": 5.9,
+        "NH2": 0.096,
+        "NH": 0.072,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.382
+      },
+      {
+        "z_nm": 79.0,
+        "half_width_nm": 4.8667,
+        "surface_area_nm2_per_nm_x": 5.8667,
+        "NH2": 0.094667,
+        "NH": 0.071,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.384333
+      },
+      {
+        "z_nm": 80.0,
+        "half_width_nm": 4.8333,
+        "surface_area_nm2_per_nm_x": 5.8333,
+        "NH2": 0.093333,
+        "NH": 0.07,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.386667
+      },
+      {
+        "z_nm": 81.0,
+        "half_width_nm": 4.8,
+        "surface_area_nm2_per_nm_x": 5.8,
+        "NH2": 0.092,
+        "NH": 0.069,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.389
+      },
+      {
+        "z_nm": 82.0,
+        "half_width_nm": 4.7667,
+        "surface_area_nm2_per_nm_x": 5.7667,
+        "NH2": 0.090667,
+        "NH": 0.068,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.391333
+      },
+      {
+        "z_nm": 83.0,
+        "half_width_nm": 4.7333,
+        "surface_area_nm2_per_nm_x": 5.7333,
+        "NH2": 0.089333,
+        "NH": 0.067,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.393667
+      },
+      {
+        "z_nm": 84.0,
+        "half_width_nm": 4.7,
+        "surface_area_nm2_per_nm_x": 5.7,
+        "NH2": 0.088,
+        "NH": 0.066,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.396
+      },
+      {
+        "z_nm": 85.0,
+        "half_width_nm": 4.6667,
+        "surface_area_nm2_per_nm_x": 5.6667,
+        "NH2": 0.086667,
+        "NH": 0.065,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.398333
+      },
+      {
+        "z_nm": 86.0,
+        "half_width_nm": 4.6333,
+        "surface_area_nm2_per_nm_x": 5.6333,
+        "NH2": 0.085333,
+        "NH": 0.064,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.400667
+      },
+      {
+        "z_nm": 87.0,
+        "half_width_nm": 4.6,
+        "surface_area_nm2_per_nm_x": 5.6,
+        "NH2": 0.084,
+        "NH": 0.063,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.403
+      },
+      {
+        "z_nm": 88.0,
+        "half_width_nm": 4.5667,
+        "surface_area_nm2_per_nm_x": 5.5667,
+        "NH2": 0.082667,
+        "NH": 0.062,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.405333
+      },
+      {
+        "z_nm": 89.0,
+        "half_width_nm": 4.5333,
+        "surface_area_nm2_per_nm_x": 5.5333,
+        "NH2": 0.081333,
+        "NH": 0.061,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.407667
+      },
+      {
+        "z_nm": 90.0,
+        "half_width_nm": 4.5,
+        "surface_area_nm2_per_nm_x": 5.5,
+        "NH2": 0.08,
+        "NH": 0.06,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.41
+      },
+      {
+        "z_nm": 91.0,
+        "half_width_nm": 4.4667,
+        "surface_area_nm2_per_nm_x": 5.4667,
+        "NH2": 0.078667,
+        "NH": 0.059,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.412333
+      },
+      {
+        "z_nm": 92.0,
+        "half_width_nm": 4.4333,
+        "surface_area_nm2_per_nm_x": 5.4333,
+        "NH2": 0.077333,
+        "NH": 0.058,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.414667
+      },
+      {
+        "z_nm": 93.0,
+        "half_width_nm": 4.4,
+        "surface_area_nm2_per_nm_x": 5.4,
+        "NH2": 0.076,
+        "NH": 0.057,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.417
+      },
+      {
+        "z_nm": 94.0,
+        "half_width_nm": 4.3667,
+        "surface_area_nm2_per_nm_x": 5.3667,
+        "NH2": 0.074667,
+        "NH": 0.056,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.419333
+      },
+      {
+        "z_nm": 95.0,
+        "half_width_nm": 4.3333,
+        "surface_area_nm2_per_nm_x": 5.3333,
+        "NH2": 0.073333,
+        "NH": 0.055,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.421667
+      },
+      {
+        "z_nm": 96.0,
+        "half_width_nm": 4.3,
+        "surface_area_nm2_per_nm_x": 5.3,
+        "NH2": 0.072,
+        "NH": 0.054,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.424
+      },
+      {
+        "z_nm": 97.0,
+        "half_width_nm": 4.2667,
+        "surface_area_nm2_per_nm_x": 5.2667,
+        "NH2": 0.070667,
+        "NH": 0.053,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.426333
+      },
+      {
+        "z_nm": 98.0,
+        "half_width_nm": 4.2333,
+        "surface_area_nm2_per_nm_x": 5.2333,
+        "NH2": 0.069333,
+        "NH": 0.052,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.428667
+      },
+      {
+        "z_nm": 99.0,
+        "half_width_nm": 4.2,
+        "surface_area_nm2_per_nm_x": 5.2,
+        "NH2": 0.068,
+        "NH": 0.051,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.431
+      },
+      {
+        "z_nm": 100.0,
+        "half_width_nm": 4.1667,
+        "surface_area_nm2_per_nm_x": 5.1667,
+        "NH2": 0.066667,
+        "NH": 0.05,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.433333
+      },
+      {
+        "z_nm": 101.0,
+        "half_width_nm": 4.1333,
+        "surface_area_nm2_per_nm_x": 5.1333,
+        "NH2": 0.065333,
+        "NH": 0.049,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.435667
+      },
+      {
+        "z_nm": 102.0,
+        "half_width_nm": 4.1,
+        "surface_area_nm2_per_nm_x": 5.1,
+        "NH2": 0.064,
+        "NH": 0.048,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.438
+      },
+      {
+        "z_nm": 103.0,
+        "half_width_nm": 4.0667,
+        "surface_area_nm2_per_nm_x": 5.0667,
+        "NH2": 0.062667,
+        "NH": 0.047,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.440333
+      },
+      {
+        "z_nm": 104.0,
+        "half_width_nm": 4.0333,
+        "surface_area_nm2_per_nm_x": 5.0333,
+        "NH2": 0.061333,
+        "NH": 0.046,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.442667
+      },
+      {
+        "z_nm": 105.0,
+        "half_width_nm": 4.0,
+        "surface_area_nm2_per_nm_x": 5.0,
+        "NH2": 0.06,
+        "NH": 0.045,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.445
+      },
+      {
+        "z_nm": 106.0,
+        "half_width_nm": 3.9667,
+        "surface_area_nm2_per_nm_x": 4.9667,
+        "NH2": 0.058667,
+        "NH": 0.044,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.447333
+      },
+      {
+        "z_nm": 107.0,
+        "half_width_nm": 3.9333,
+        "surface_area_nm2_per_nm_x": 4.9333,
+        "NH2": 0.057333,
+        "NH": 0.043,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.449667
+      },
+      {
+        "z_nm": 108.0,
+        "half_width_nm": 3.9,
+        "surface_area_nm2_per_nm_x": 4.9,
+        "NH2": 0.056,
+        "NH": 0.042,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.452
+      },
+      {
+        "z_nm": 109.0,
+        "half_width_nm": 3.8667,
+        "surface_area_nm2_per_nm_x": 4.8667,
+        "NH2": 0.054667,
+        "NH": 0.041,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.454333
+      },
+      {
+        "z_nm": 110.0,
+        "half_width_nm": 3.8333,
+        "surface_area_nm2_per_nm_x": 4.8333,
+        "NH2": 0.053333,
+        "NH": 0.04,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.456667
+      },
+      {
+        "z_nm": 111.0,
+        "half_width_nm": 3.8,
+        "surface_area_nm2_per_nm_x": 4.8,
+        "NH2": 0.052,
+        "NH": 0.039,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.459
+      },
+      {
+        "z_nm": 112.0,
+        "half_width_nm": 3.7667,
+        "surface_area_nm2_per_nm_x": 4.7667,
+        "NH2": 0.050667,
+        "NH": 0.038,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.461333
+      },
+      {
+        "z_nm": 113.0,
+        "half_width_nm": 3.7333,
+        "surface_area_nm2_per_nm_x": 4.7333,
+        "NH2": 0.049333,
+        "NH": 0.037,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.463667
+      },
+      {
+        "z_nm": 114.0,
+        "half_width_nm": 3.7,
+        "surface_area_nm2_per_nm_x": 4.7,
+        "NH2": 0.048,
+        "NH": 0.036,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.466
+      },
+      {
+        "z_nm": 115.0,
+        "half_width_nm": 3.6667,
+        "surface_area_nm2_per_nm_x": 4.6667,
+        "NH2": 0.046667,
+        "NH": 0.035,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.468333
+      },
+      {
+        "z_nm": 116.0,
+        "half_width_nm": 3.6333,
+        "surface_area_nm2_per_nm_x": 4.6333,
+        "NH2": 0.045333,
+        "NH": 0.034,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.470667
+      },
+      {
+        "z_nm": 117.0,
+        "half_width_nm": 3.6,
+        "surface_area_nm2_per_nm_x": 4.6,
+        "NH2": 0.044,
+        "NH": 0.033,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.473
+      },
+      {
+        "z_nm": 118.0,
+        "half_width_nm": 3.5667,
+        "surface_area_nm2_per_nm_x": 4.5667,
+        "NH2": 0.042667,
+        "NH": 0.032,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.475333
+      },
+      {
+        "z_nm": 119.0,
+        "half_width_nm": 3.5333,
+        "surface_area_nm2_per_nm_x": 4.5333,
+        "NH2": 0.041333,
+        "NH": 0.031,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.477667
+      },
+      {
+        "z_nm": 120.0,
+        "half_width_nm": 3.5,
+        "surface_area_nm2_per_nm_x": 4.5,
+        "NH2": 0.04,
+        "NH": 0.03,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.48
+      },
+      {
+        "z_nm": 121.0,
+        "half_width_nm": 3.4667,
+        "surface_area_nm2_per_nm_x": 4.4667,
+        "NH2": 0.038667,
+        "NH": 0.029,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.482333
+      },
+      {
+        "z_nm": 122.0,
+        "half_width_nm": 3.4333,
+        "surface_area_nm2_per_nm_x": 4.4333,
+        "NH2": 0.037333,
+        "NH": 0.028,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.484667
+      },
+      {
+        "z_nm": 123.0,
+        "half_width_nm": 3.4,
+        "surface_area_nm2_per_nm_x": 4.4,
+        "NH2": 0.036,
+        "NH": 0.027,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.487
+      },
+      {
+        "z_nm": 124.0,
+        "half_width_nm": 3.3667,
+        "surface_area_nm2_per_nm_x": 4.3667,
+        "NH2": 0.034667,
+        "NH": 0.026,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.489333
+      },
+      {
+        "z_nm": 125.0,
+        "half_width_nm": 3.3333,
+        "surface_area_nm2_per_nm_x": 4.3333,
+        "NH2": 0.033333,
+        "NH": 0.025,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.491667
+      },
+      {
+        "z_nm": 126.0,
+        "half_width_nm": 3.3,
+        "surface_area_nm2_per_nm_x": 4.3,
+        "NH2": 0.032,
+        "NH": 0.024,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.494
+      },
+      {
+        "z_nm": 127.0,
+        "half_width_nm": 3.2667,
+        "surface_area_nm2_per_nm_x": 4.2667,
+        "NH2": 0.030667,
+        "NH": 0.023,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.496333
+      },
+      {
+        "z_nm": 128.0,
+        "half_width_nm": 3.2333,
+        "surface_area_nm2_per_nm_x": 4.2333,
+        "NH2": 0.029333,
+        "NH": 0.022,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.498667
+      },
+      {
+        "z_nm": 129.0,
+        "half_width_nm": 3.2,
+        "surface_area_nm2_per_nm_x": 4.2,
+        "NH2": 0.028,
+        "NH": 0.021,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.501
+      },
+      {
+        "z_nm": 130.0,
+        "half_width_nm": 3.1667,
+        "surface_area_nm2_per_nm_x": 4.1667,
+        "NH2": 0.026667,
+        "NH": 0.02,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.503333
+      },
+      {
+        "z_nm": 131.0,
+        "half_width_nm": 3.1333,
+        "surface_area_nm2_per_nm_x": 4.1333,
+        "NH2": 0.025333,
+        "NH": 0.019,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.505667
+      },
+      {
+        "z_nm": 132.0,
+        "half_width_nm": 3.1,
+        "surface_area_nm2_per_nm_x": 4.1,
+        "NH2": 0.024,
+        "NH": 0.018,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.508
+      },
+      {
+        "z_nm": 133.0,
+        "half_width_nm": 3.0667,
+        "surface_area_nm2_per_nm_x": 4.0667,
+        "NH2": 0.022667,
+        "NH": 0.017,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.510333
+      },
+      {
+        "z_nm": 134.0,
+        "half_width_nm": 3.0333,
+        "surface_area_nm2_per_nm_x": 4.0333,
+        "NH2": 0.021333,
+        "NH": 0.016,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.512667
+      },
+      {
+        "z_nm": 135.0,
+        "half_width_nm": 3.0,
+        "surface_area_nm2_per_nm_x": 4.0,
+        "NH2": 0.02,
+        "NH": 0.015,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.515
+      },
+      {
+        "z_nm": 136.0,
+        "half_width_nm": 2.9667,
+        "surface_area_nm2_per_nm_x": 3.9667,
+        "NH2": 0.018667,
+        "NH": 0.014,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.517333
+      },
+      {
+        "z_nm": 137.0,
+        "half_width_nm": 2.9333,
+        "surface_area_nm2_per_nm_x": 3.9333,
+        "NH2": 0.017333,
+        "NH": 0.013,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.519667
+      },
+      {
+        "z_nm": 138.0,
+        "half_width_nm": 2.9,
+        "surface_area_nm2_per_nm_x": 3.9,
+        "NH2": 0.016,
+        "NH": 0.012,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.522
+      },
+      {
+        "z_nm": 139.0,
+        "half_width_nm": 2.8667,
+        "surface_area_nm2_per_nm_x": 3.8667,
+        "NH2": 0.014667,
+        "NH": 0.011,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.524333
+      },
+      {
+        "z_nm": 140.0,
+        "half_width_nm": 2.8333,
+        "surface_area_nm2_per_nm_x": 3.8333,
+        "NH2": 0.013333,
+        "NH": 0.01,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.526667
+      },
+      {
+        "z_nm": 141.0,
+        "half_width_nm": 2.8,
+        "surface_area_nm2_per_nm_x": 3.8,
+        "NH2": 0.012,
+        "NH": 0.009,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.529
+      },
+      {
+        "z_nm": 142.0,
+        "half_width_nm": 2.7667,
+        "surface_area_nm2_per_nm_x": 3.7667,
+        "NH2": 0.010667,
+        "NH": 0.008,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.531333
+      },
+      {
+        "z_nm": 143.0,
+        "half_width_nm": 2.7333,
+        "surface_area_nm2_per_nm_x": 3.7333,
+        "NH2": 0.009333,
+        "NH": 0.007,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.533667
+      },
+      {
+        "z_nm": 144.0,
+        "half_width_nm": 2.7,
+        "surface_area_nm2_per_nm_x": 3.7,
+        "NH2": 0.008,
+        "NH": 0.006,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.536
+      },
+      {
+        "z_nm": 145.0,
+        "half_width_nm": 2.6667,
+        "surface_area_nm2_per_nm_x": 3.6667,
+        "NH2": 0.006667,
+        "NH": 0.005,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.538333
+      },
+      {
+        "z_nm": 146.0,
+        "half_width_nm": 2.6333,
+        "surface_area_nm2_per_nm_x": 3.6333,
+        "NH2": 0.005333,
+        "NH": 0.004,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.540667
+      },
+      {
+        "z_nm": 147.0,
+        "half_width_nm": 2.6,
+        "surface_area_nm2_per_nm_x": 3.6,
+        "NH2": 0.004,
+        "NH": 0.003,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.543
+      },
+      {
+        "z_nm": 148.0,
+        "half_width_nm": 2.5667,
+        "surface_area_nm2_per_nm_x": 3.5667,
+        "NH2": 0.002667,
+        "NH": 0.002,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.545333
+      },
+      {
+        "z_nm": 149.0,
+        "half_width_nm": 2.5333,
+        "surface_area_nm2_per_nm_x": 3.5333,
+        "NH2": 0.001333,
+        "NH": 0.001,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.547667
+      },
+      {
+        "z_nm": 150.0,
+        "half_width_nm": 2.5,
+        "surface_area_nm2_per_nm_x": 3.5,
+        "NH2": 0.0,
+        "NH": 0.0,
+        "Si-N-Si": 0.45,
+        "Si-H": 0.55
+      }
+    ],
+    "high_h2_n2_inhibition": [
+      {
+        "z_nm": 0.0,
+        "half_width_nm": 7.5,
+        "surface_area_nm2_per_nm_x": 8.5,
+        "NH2": 0.3,
+        "NH": 0.225,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.275
+      },
+      {
+        "z_nm": 1.0,
+        "half_width_nm": 7.4667,
+        "surface_area_nm2_per_nm_x": 8.4667,
+        "NH2": 0.300667,
+        "NH": 0.2255,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.273833
+      },
+      {
+        "z_nm": 2.0,
+        "half_width_nm": 7.4333,
+        "surface_area_nm2_per_nm_x": 8.4333,
+        "NH2": 0.301333,
+        "NH": 0.226,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.272667
+      },
+      {
+        "z_nm": 3.0,
+        "half_width_nm": 7.4,
+        "surface_area_nm2_per_nm_x": 8.4,
+        "NH2": 0.302,
+        "NH": 0.2265,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.2715
+      },
+      {
+        "z_nm": 4.0,
+        "half_width_nm": 7.3667,
+        "surface_area_nm2_per_nm_x": 8.3667,
+        "NH2": 0.302667,
+        "NH": 0.227,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.270333
+      },
+      {
+        "z_nm": 5.0,
+        "half_width_nm": 7.3333,
+        "surface_area_nm2_per_nm_x": 8.3333,
+        "NH2": 0.303333,
+        "NH": 0.2275,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.269167
+      },
+      {
+        "z_nm": 6.0,
+        "half_width_nm": 7.3,
+        "surface_area_nm2_per_nm_x": 8.3,
+        "NH2": 0.304,
+        "NH": 0.228,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.268
+      },
+      {
+        "z_nm": 7.0,
+        "half_width_nm": 7.2667,
+        "surface_area_nm2_per_nm_x": 8.2667,
+        "NH2": 0.304667,
+        "NH": 0.2285,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.266833
+      },
+      {
+        "z_nm": 8.0,
+        "half_width_nm": 7.2333,
+        "surface_area_nm2_per_nm_x": 8.2333,
+        "NH2": 0.305333,
+        "NH": 0.229,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.265667
+      },
+      {
+        "z_nm": 9.0,
+        "half_width_nm": 7.2,
+        "surface_area_nm2_per_nm_x": 8.2,
+        "NH2": 0.306,
+        "NH": 0.2295,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.2645
+      },
+      {
+        "z_nm": 10.0,
+        "half_width_nm": 7.1667,
+        "surface_area_nm2_per_nm_x": 8.1667,
+        "NH2": 0.306667,
+        "NH": 0.23,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.263333
+      },
+      {
+        "z_nm": 11.0,
+        "half_width_nm": 7.1333,
+        "surface_area_nm2_per_nm_x": 8.1333,
+        "NH2": 0.307333,
+        "NH": 0.2305,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.262167
+      },
+      {
+        "z_nm": 12.0,
+        "half_width_nm": 7.1,
+        "surface_area_nm2_per_nm_x": 8.1,
+        "NH2": 0.308,
+        "NH": 0.231,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.261
+      },
+      {
+        "z_nm": 13.0,
+        "half_width_nm": 7.0667,
+        "surface_area_nm2_per_nm_x": 8.0667,
+        "NH2": 0.308667,
+        "NH": 0.2315,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.259833
+      },
+      {
+        "z_nm": 14.0,
+        "half_width_nm": 7.0333,
+        "surface_area_nm2_per_nm_x": 8.0333,
+        "NH2": 0.309333,
+        "NH": 0.232,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.258667
+      },
+      {
+        "z_nm": 15.0,
+        "half_width_nm": 7.0,
+        "surface_area_nm2_per_nm_x": 8.0,
+        "NH2": 0.31,
+        "NH": 0.2325,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.2575
+      },
+      {
+        "z_nm": 16.0,
+        "half_width_nm": 6.9667,
+        "surface_area_nm2_per_nm_x": 7.9667,
+        "NH2": 0.310667,
+        "NH": 0.233,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.256333
+      },
+      {
+        "z_nm": 17.0,
+        "half_width_nm": 6.9333,
+        "surface_area_nm2_per_nm_x": 7.9333,
+        "NH2": 0.311333,
+        "NH": 0.2335,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.255167
+      },
+      {
+        "z_nm": 18.0,
+        "half_width_nm": 6.9,
+        "surface_area_nm2_per_nm_x": 7.9,
+        "NH2": 0.312,
+        "NH": 0.234,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.254
+      },
+      {
+        "z_nm": 19.0,
+        "half_width_nm": 6.8667,
+        "surface_area_nm2_per_nm_x": 7.8667,
+        "NH2": 0.312667,
+        "NH": 0.2345,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.252833
+      },
+      {
+        "z_nm": 20.0,
+        "half_width_nm": 6.8333,
+        "surface_area_nm2_per_nm_x": 7.8333,
+        "NH2": 0.313333,
+        "NH": 0.235,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.251667
+      },
+      {
+        "z_nm": 21.0,
+        "half_width_nm": 6.8,
+        "surface_area_nm2_per_nm_x": 7.8,
+        "NH2": 0.314,
+        "NH": 0.2355,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.2505
+      },
+      {
+        "z_nm": 22.0,
+        "half_width_nm": 6.7667,
+        "surface_area_nm2_per_nm_x": 7.7667,
+        "NH2": 0.314667,
+        "NH": 0.236,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.249333
+      },
+      {
+        "z_nm": 23.0,
+        "half_width_nm": 6.7333,
+        "surface_area_nm2_per_nm_x": 7.7333,
+        "NH2": 0.315333,
+        "NH": 0.2365,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.248167
+      },
+      {
+        "z_nm": 24.0,
+        "half_width_nm": 6.7,
+        "surface_area_nm2_per_nm_x": 7.7,
+        "NH2": 0.316,
+        "NH": 0.237,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.247
+      },
+      {
+        "z_nm": 25.0,
+        "half_width_nm": 6.6667,
+        "surface_area_nm2_per_nm_x": 7.6667,
+        "NH2": 0.316667,
+        "NH": 0.2375,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.245833
+      },
+      {
+        "z_nm": 26.0,
+        "half_width_nm": 6.6333,
+        "surface_area_nm2_per_nm_x": 7.6333,
+        "NH2": 0.317333,
+        "NH": 0.238,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.244667
+      },
+      {
+        "z_nm": 27.0,
+        "half_width_nm": 6.6,
+        "surface_area_nm2_per_nm_x": 7.6,
+        "NH2": 0.318,
+        "NH": 0.2385,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.2435
+      },
+      {
+        "z_nm": 28.0,
+        "half_width_nm": 6.5667,
+        "surface_area_nm2_per_nm_x": 7.5667,
+        "NH2": 0.318667,
+        "NH": 0.239,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.242333
+      },
+      {
+        "z_nm": 29.0,
+        "half_width_nm": 6.5333,
+        "surface_area_nm2_per_nm_x": 7.5333,
+        "NH2": 0.319333,
+        "NH": 0.2395,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.241167
+      },
+      {
+        "z_nm": 30.0,
+        "half_width_nm": 6.5,
+        "surface_area_nm2_per_nm_x": 7.5,
+        "NH2": 0.32,
+        "NH": 0.24,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.24
+      },
+      {
+        "z_nm": 31.0,
+        "half_width_nm": 6.4667,
+        "surface_area_nm2_per_nm_x": 7.4667,
+        "NH2": 0.317333,
+        "NH": 0.238,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.244667
+      },
+      {
+        "z_nm": 32.0,
+        "half_width_nm": 6.4333,
+        "surface_area_nm2_per_nm_x": 7.4333,
+        "NH2": 0.314667,
+        "NH": 0.236,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.249333
+      },
+      {
+        "z_nm": 33.0,
+        "half_width_nm": 6.4,
+        "surface_area_nm2_per_nm_x": 7.4,
+        "NH2": 0.312,
+        "NH": 0.234,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.254
+      },
+      {
+        "z_nm": 34.0,
+        "half_width_nm": 6.3667,
+        "surface_area_nm2_per_nm_x": 7.3667,
+        "NH2": 0.309333,
+        "NH": 0.232,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.258667
+      },
+      {
+        "z_nm": 35.0,
+        "half_width_nm": 6.3333,
+        "surface_area_nm2_per_nm_x": 7.3333,
+        "NH2": 0.306667,
+        "NH": 0.23,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.263333
+      },
+      {
+        "z_nm": 36.0,
+        "half_width_nm": 6.3,
+        "surface_area_nm2_per_nm_x": 7.3,
+        "NH2": 0.304,
+        "NH": 0.228,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.268
+      },
+      {
+        "z_nm": 37.0,
+        "half_width_nm": 6.2667,
+        "surface_area_nm2_per_nm_x": 7.2667,
+        "NH2": 0.301333,
+        "NH": 0.226,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.272667
+      },
+      {
+        "z_nm": 38.0,
+        "half_width_nm": 6.2333,
+        "surface_area_nm2_per_nm_x": 7.2333,
+        "NH2": 0.298667,
+        "NH": 0.224,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.277333
+      },
+      {
+        "z_nm": 39.0,
+        "half_width_nm": 6.2,
+        "surface_area_nm2_per_nm_x": 7.2,
+        "NH2": 0.296,
+        "NH": 0.222,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.282
+      },
+      {
+        "z_nm": 40.0,
+        "half_width_nm": 6.1667,
+        "surface_area_nm2_per_nm_x": 7.1667,
+        "NH2": 0.293333,
+        "NH": 0.22,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.286667
+      },
+      {
+        "z_nm": 41.0,
+        "half_width_nm": 6.1333,
+        "surface_area_nm2_per_nm_x": 7.1333,
+        "NH2": 0.290667,
+        "NH": 0.218,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.291333
+      },
+      {
+        "z_nm": 42.0,
+        "half_width_nm": 6.1,
+        "surface_area_nm2_per_nm_x": 7.1,
+        "NH2": 0.288,
+        "NH": 0.216,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.296
+      },
+      {
+        "z_nm": 43.0,
+        "half_width_nm": 6.0667,
+        "surface_area_nm2_per_nm_x": 7.0667,
+        "NH2": 0.285333,
+        "NH": 0.214,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.300667
+      },
+      {
+        "z_nm": 44.0,
+        "half_width_nm": 6.0333,
+        "surface_area_nm2_per_nm_x": 7.0333,
+        "NH2": 0.282667,
+        "NH": 0.212,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.305333
+      },
+      {
+        "z_nm": 45.0,
+        "half_width_nm": 6.0,
+        "surface_area_nm2_per_nm_x": 7.0,
+        "NH2": 0.28,
+        "NH": 0.21,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.31
+      },
+      {
+        "z_nm": 46.0,
+        "half_width_nm": 5.9667,
+        "surface_area_nm2_per_nm_x": 6.9667,
+        "NH2": 0.277333,
+        "NH": 0.208,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.314667
+      },
+      {
+        "z_nm": 47.0,
+        "half_width_nm": 5.9333,
+        "surface_area_nm2_per_nm_x": 6.9333,
+        "NH2": 0.274667,
+        "NH": 0.206,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.319333
+      },
+      {
+        "z_nm": 48.0,
+        "half_width_nm": 5.9,
+        "surface_area_nm2_per_nm_x": 6.9,
+        "NH2": 0.272,
+        "NH": 0.204,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.324
+      },
+      {
+        "z_nm": 49.0,
+        "half_width_nm": 5.8667,
+        "surface_area_nm2_per_nm_x": 6.8667,
+        "NH2": 0.269333,
+        "NH": 0.202,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.328667
+      },
+      {
+        "z_nm": 50.0,
+        "half_width_nm": 5.8333,
+        "surface_area_nm2_per_nm_x": 6.8333,
+        "NH2": 0.266667,
+        "NH": 0.2,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.333333
+      },
+      {
+        "z_nm": 51.0,
+        "half_width_nm": 5.8,
+        "surface_area_nm2_per_nm_x": 6.8,
+        "NH2": 0.264,
+        "NH": 0.198,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.338
+      },
+      {
+        "z_nm": 52.0,
+        "half_width_nm": 5.7667,
+        "surface_area_nm2_per_nm_x": 6.7667,
+        "NH2": 0.261333,
+        "NH": 0.196,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.342667
+      },
+      {
+        "z_nm": 53.0,
+        "half_width_nm": 5.7333,
+        "surface_area_nm2_per_nm_x": 6.7333,
+        "NH2": 0.258667,
+        "NH": 0.194,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.347333
+      },
+      {
+        "z_nm": 54.0,
+        "half_width_nm": 5.7,
+        "surface_area_nm2_per_nm_x": 6.7,
+        "NH2": 0.256,
+        "NH": 0.192,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.352
+      },
+      {
+        "z_nm": 55.0,
+        "half_width_nm": 5.6667,
+        "surface_area_nm2_per_nm_x": 6.6667,
+        "NH2": 0.253333,
+        "NH": 0.19,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.356667
+      },
+      {
+        "z_nm": 56.0,
+        "half_width_nm": 5.6333,
+        "surface_area_nm2_per_nm_x": 6.6333,
+        "NH2": 0.250667,
+        "NH": 0.188,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.361333
+      },
+      {
+        "z_nm": 57.0,
+        "half_width_nm": 5.6,
+        "surface_area_nm2_per_nm_x": 6.6,
+        "NH2": 0.248,
+        "NH": 0.186,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.366
+      },
+      {
+        "z_nm": 58.0,
+        "half_width_nm": 5.5667,
+        "surface_area_nm2_per_nm_x": 6.5667,
+        "NH2": 0.245333,
+        "NH": 0.184,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.370667
+      },
+      {
+        "z_nm": 59.0,
+        "half_width_nm": 5.5333,
+        "surface_area_nm2_per_nm_x": 6.5333,
+        "NH2": 0.242667,
+        "NH": 0.182,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.375333
+      },
+      {
+        "z_nm": 60.0,
+        "half_width_nm": 5.5,
+        "surface_area_nm2_per_nm_x": 6.5,
+        "NH2": 0.24,
+        "NH": 0.18,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.38
+      },
+      {
+        "z_nm": 61.0,
+        "half_width_nm": 5.4667,
+        "surface_area_nm2_per_nm_x": 6.4667,
+        "NH2": 0.237333,
+        "NH": 0.178,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.384667
+      },
+      {
+        "z_nm": 62.0,
+        "half_width_nm": 5.4333,
+        "surface_area_nm2_per_nm_x": 6.4333,
+        "NH2": 0.234667,
+        "NH": 0.176,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.389333
+      },
+      {
+        "z_nm": 63.0,
+        "half_width_nm": 5.4,
+        "surface_area_nm2_per_nm_x": 6.4,
+        "NH2": 0.232,
+        "NH": 0.174,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.394
+      },
+      {
+        "z_nm": 64.0,
+        "half_width_nm": 5.3667,
+        "surface_area_nm2_per_nm_x": 6.3667,
+        "NH2": 0.229333,
+        "NH": 0.172,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.398667
+      },
+      {
+        "z_nm": 65.0,
+        "half_width_nm": 5.3333,
+        "surface_area_nm2_per_nm_x": 6.3333,
+        "NH2": 0.226667,
+        "NH": 0.17,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.403333
+      },
+      {
+        "z_nm": 66.0,
+        "half_width_nm": 5.3,
+        "surface_area_nm2_per_nm_x": 6.3,
+        "NH2": 0.224,
+        "NH": 0.168,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.408
+      },
+      {
+        "z_nm": 67.0,
+        "half_width_nm": 5.2667,
+        "surface_area_nm2_per_nm_x": 6.2667,
+        "NH2": 0.221333,
+        "NH": 0.166,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.412667
+      },
+      {
+        "z_nm": 68.0,
+        "half_width_nm": 5.2333,
+        "surface_area_nm2_per_nm_x": 6.2333,
+        "NH2": 0.218667,
+        "NH": 0.164,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.417333
+      },
+      {
+        "z_nm": 69.0,
+        "half_width_nm": 5.2,
+        "surface_area_nm2_per_nm_x": 6.2,
+        "NH2": 0.216,
+        "NH": 0.162,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.422
+      },
+      {
+        "z_nm": 70.0,
+        "half_width_nm": 5.1667,
+        "surface_area_nm2_per_nm_x": 6.1667,
+        "NH2": 0.213333,
+        "NH": 0.16,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.426667
+      },
+      {
+        "z_nm": 71.0,
+        "half_width_nm": 5.1333,
+        "surface_area_nm2_per_nm_x": 6.1333,
+        "NH2": 0.210667,
+        "NH": 0.158,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.431333
+      },
+      {
+        "z_nm": 72.0,
+        "half_width_nm": 5.1,
+        "surface_area_nm2_per_nm_x": 6.1,
+        "NH2": 0.208,
+        "NH": 0.156,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.436
+      },
+      {
+        "z_nm": 73.0,
+        "half_width_nm": 5.0667,
+        "surface_area_nm2_per_nm_x": 6.0667,
+        "NH2": 0.205333,
+        "NH": 0.154,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.440667
+      },
+      {
+        "z_nm": 74.0,
+        "half_width_nm": 5.0333,
+        "surface_area_nm2_per_nm_x": 6.0333,
+        "NH2": 0.202667,
+        "NH": 0.152,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.445333
+      },
+      {
+        "z_nm": 75.0,
+        "half_width_nm": 5.0,
+        "surface_area_nm2_per_nm_x": 6.0,
+        "NH2": 0.2,
+        "NH": 0.15,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.45
+      },
+      {
+        "z_nm": 76.0,
+        "half_width_nm": 4.9667,
+        "surface_area_nm2_per_nm_x": 5.9667,
+        "NH2": 0.197333,
+        "NH": 0.148,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.454667
+      },
+      {
+        "z_nm": 77.0,
+        "half_width_nm": 4.9333,
+        "surface_area_nm2_per_nm_x": 5.9333,
+        "NH2": 0.194667,
+        "NH": 0.146,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.459333
+      },
+      {
+        "z_nm": 78.0,
+        "half_width_nm": 4.9,
+        "surface_area_nm2_per_nm_x": 5.9,
+        "NH2": 0.192,
+        "NH": 0.144,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.464
+      },
+      {
+        "z_nm": 79.0,
+        "half_width_nm": 4.8667,
+        "surface_area_nm2_per_nm_x": 5.8667,
+        "NH2": 0.189333,
+        "NH": 0.142,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.468667
+      },
+      {
+        "z_nm": 80.0,
+        "half_width_nm": 4.8333,
+        "surface_area_nm2_per_nm_x": 5.8333,
+        "NH2": 0.186667,
+        "NH": 0.14,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.473333
+      },
+      {
+        "z_nm": 81.0,
+        "half_width_nm": 4.8,
+        "surface_area_nm2_per_nm_x": 5.8,
+        "NH2": 0.184,
+        "NH": 0.138,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.478
+      },
+      {
+        "z_nm": 82.0,
+        "half_width_nm": 4.7667,
+        "surface_area_nm2_per_nm_x": 5.7667,
+        "NH2": 0.181333,
+        "NH": 0.136,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.482667
+      },
+      {
+        "z_nm": 83.0,
+        "half_width_nm": 4.7333,
+        "surface_area_nm2_per_nm_x": 5.7333,
+        "NH2": 0.178667,
+        "NH": 0.134,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.487333
+      },
+      {
+        "z_nm": 84.0,
+        "half_width_nm": 4.7,
+        "surface_area_nm2_per_nm_x": 5.7,
+        "NH2": 0.176,
+        "NH": 0.132,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.492
+      },
+      {
+        "z_nm": 85.0,
+        "half_width_nm": 4.6667,
+        "surface_area_nm2_per_nm_x": 5.6667,
+        "NH2": 0.173333,
+        "NH": 0.13,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.496667
+      },
+      {
+        "z_nm": 86.0,
+        "half_width_nm": 4.6333,
+        "surface_area_nm2_per_nm_x": 5.6333,
+        "NH2": 0.170667,
+        "NH": 0.128,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.501333
+      },
+      {
+        "z_nm": 87.0,
+        "half_width_nm": 4.6,
+        "surface_area_nm2_per_nm_x": 5.6,
+        "NH2": 0.168,
+        "NH": 0.126,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.506
+      },
+      {
+        "z_nm": 88.0,
+        "half_width_nm": 4.5667,
+        "surface_area_nm2_per_nm_x": 5.5667,
+        "NH2": 0.165333,
+        "NH": 0.124,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.510667
+      },
+      {
+        "z_nm": 89.0,
+        "half_width_nm": 4.5333,
+        "surface_area_nm2_per_nm_x": 5.5333,
+        "NH2": 0.162667,
+        "NH": 0.122,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.515333
+      },
+      {
+        "z_nm": 90.0,
+        "half_width_nm": 4.5,
+        "surface_area_nm2_per_nm_x": 5.5,
+        "NH2": 0.16,
+        "NH": 0.12,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.52
+      },
+      {
+        "z_nm": 91.0,
+        "half_width_nm": 4.4667,
+        "surface_area_nm2_per_nm_x": 5.4667,
+        "NH2": 0.157333,
+        "NH": 0.118,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.524667
+      },
+      {
+        "z_nm": 92.0,
+        "half_width_nm": 4.4333,
+        "surface_area_nm2_per_nm_x": 5.4333,
+        "NH2": 0.154667,
+        "NH": 0.116,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.529333
+      },
+      {
+        "z_nm": 93.0,
+        "half_width_nm": 4.4,
+        "surface_area_nm2_per_nm_x": 5.4,
+        "NH2": 0.152,
+        "NH": 0.114,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.534
+      },
+      {
+        "z_nm": 94.0,
+        "half_width_nm": 4.3667,
+        "surface_area_nm2_per_nm_x": 5.3667,
+        "NH2": 0.149333,
+        "NH": 0.112,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.538667
+      },
+      {
+        "z_nm": 95.0,
+        "half_width_nm": 4.3333,
+        "surface_area_nm2_per_nm_x": 5.3333,
+        "NH2": 0.146667,
+        "NH": 0.11,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.543333
+      },
+      {
+        "z_nm": 96.0,
+        "half_width_nm": 4.3,
+        "surface_area_nm2_per_nm_x": 5.3,
+        "NH2": 0.144,
+        "NH": 0.108,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.548
+      },
+      {
+        "z_nm": 97.0,
+        "half_width_nm": 4.2667,
+        "surface_area_nm2_per_nm_x": 5.2667,
+        "NH2": 0.141333,
+        "NH": 0.106,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.552667
+      },
+      {
+        "z_nm": 98.0,
+        "half_width_nm": 4.2333,
+        "surface_area_nm2_per_nm_x": 5.2333,
+        "NH2": 0.138667,
+        "NH": 0.104,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.557333
+      },
+      {
+        "z_nm": 99.0,
+        "half_width_nm": 4.2,
+        "surface_area_nm2_per_nm_x": 5.2,
+        "NH2": 0.136,
+        "NH": 0.102,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.562
+      },
+      {
+        "z_nm": 100.0,
+        "half_width_nm": 4.1667,
+        "surface_area_nm2_per_nm_x": 5.1667,
+        "NH2": 0.133333,
+        "NH": 0.1,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.566667
+      },
+      {
+        "z_nm": 101.0,
+        "half_width_nm": 4.1333,
+        "surface_area_nm2_per_nm_x": 5.1333,
+        "NH2": 0.130667,
+        "NH": 0.098,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.571333
+      },
+      {
+        "z_nm": 102.0,
+        "half_width_nm": 4.1,
+        "surface_area_nm2_per_nm_x": 5.1,
+        "NH2": 0.128,
+        "NH": 0.096,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.576
+      },
+      {
+        "z_nm": 103.0,
+        "half_width_nm": 4.0667,
+        "surface_area_nm2_per_nm_x": 5.0667,
+        "NH2": 0.125333,
+        "NH": 0.094,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.580667
+      },
+      {
+        "z_nm": 104.0,
+        "half_width_nm": 4.0333,
+        "surface_area_nm2_per_nm_x": 5.0333,
+        "NH2": 0.122667,
+        "NH": 0.092,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.585333
+      },
+      {
+        "z_nm": 105.0,
+        "half_width_nm": 4.0,
+        "surface_area_nm2_per_nm_x": 5.0,
+        "NH2": 0.12,
+        "NH": 0.09,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.59
+      },
+      {
+        "z_nm": 106.0,
+        "half_width_nm": 3.9667,
+        "surface_area_nm2_per_nm_x": 4.9667,
+        "NH2": 0.117333,
+        "NH": 0.088,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.594667
+      },
+      {
+        "z_nm": 107.0,
+        "half_width_nm": 3.9333,
+        "surface_area_nm2_per_nm_x": 4.9333,
+        "NH2": 0.114667,
+        "NH": 0.086,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.599333
+      },
+      {
+        "z_nm": 108.0,
+        "half_width_nm": 3.9,
+        "surface_area_nm2_per_nm_x": 4.9,
+        "NH2": 0.112,
+        "NH": 0.084,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.604
+      },
+      {
+        "z_nm": 109.0,
+        "half_width_nm": 3.8667,
+        "surface_area_nm2_per_nm_x": 4.8667,
+        "NH2": 0.109333,
+        "NH": 0.082,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.608667
+      },
+      {
+        "z_nm": 110.0,
+        "half_width_nm": 3.8333,
+        "surface_area_nm2_per_nm_x": 4.8333,
+        "NH2": 0.106667,
+        "NH": 0.08,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.613333
+      },
+      {
+        "z_nm": 111.0,
+        "half_width_nm": 3.8,
+        "surface_area_nm2_per_nm_x": 4.8,
+        "NH2": 0.104,
+        "NH": 0.078,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.618
+      },
+      {
+        "z_nm": 112.0,
+        "half_width_nm": 3.7667,
+        "surface_area_nm2_per_nm_x": 4.7667,
+        "NH2": 0.101333,
+        "NH": 0.076,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.622667
+      },
+      {
+        "z_nm": 113.0,
+        "half_width_nm": 3.7333,
+        "surface_area_nm2_per_nm_x": 4.7333,
+        "NH2": 0.098667,
+        "NH": 0.074,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.627333
+      },
+      {
+        "z_nm": 114.0,
+        "half_width_nm": 3.7,
+        "surface_area_nm2_per_nm_x": 4.7,
+        "NH2": 0.096,
+        "NH": 0.072,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.632
+      },
+      {
+        "z_nm": 115.0,
+        "half_width_nm": 3.6667,
+        "surface_area_nm2_per_nm_x": 4.6667,
+        "NH2": 0.093333,
+        "NH": 0.07,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.636667
+      },
+      {
+        "z_nm": 116.0,
+        "half_width_nm": 3.6333,
+        "surface_area_nm2_per_nm_x": 4.6333,
+        "NH2": 0.090667,
+        "NH": 0.068,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.641333
+      },
+      {
+        "z_nm": 117.0,
+        "half_width_nm": 3.6,
+        "surface_area_nm2_per_nm_x": 4.6,
+        "NH2": 0.088,
+        "NH": 0.066,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.646
+      },
+      {
+        "z_nm": 118.0,
+        "half_width_nm": 3.5667,
+        "surface_area_nm2_per_nm_x": 4.5667,
+        "NH2": 0.085333,
+        "NH": 0.064,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.650667
+      },
+      {
+        "z_nm": 119.0,
+        "half_width_nm": 3.5333,
+        "surface_area_nm2_per_nm_x": 4.5333,
+        "NH2": 0.082667,
+        "NH": 0.062,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.655333
+      },
+      {
+        "z_nm": 120.0,
+        "half_width_nm": 3.5,
+        "surface_area_nm2_per_nm_x": 4.5,
+        "NH2": 0.08,
+        "NH": 0.06,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.66
+      },
+      {
+        "z_nm": 121.0,
+        "half_width_nm": 3.4667,
+        "surface_area_nm2_per_nm_x": 4.4667,
+        "NH2": 0.077333,
+        "NH": 0.058,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.664667
+      },
+      {
+        "z_nm": 122.0,
+        "half_width_nm": 3.4333,
+        "surface_area_nm2_per_nm_x": 4.4333,
+        "NH2": 0.074667,
+        "NH": 0.056,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.669333
+      },
+      {
+        "z_nm": 123.0,
+        "half_width_nm": 3.4,
+        "surface_area_nm2_per_nm_x": 4.4,
+        "NH2": 0.072,
+        "NH": 0.054,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.674
+      },
+      {
+        "z_nm": 124.0,
+        "half_width_nm": 3.3667,
+        "surface_area_nm2_per_nm_x": 4.3667,
+        "NH2": 0.069333,
+        "NH": 0.052,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.678667
+      },
+      {
+        "z_nm": 125.0,
+        "half_width_nm": 3.3333,
+        "surface_area_nm2_per_nm_x": 4.3333,
+        "NH2": 0.066667,
+        "NH": 0.05,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.683333
+      },
+      {
+        "z_nm": 126.0,
+        "half_width_nm": 3.3,
+        "surface_area_nm2_per_nm_x": 4.3,
+        "NH2": 0.064,
+        "NH": 0.048,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.688
+      },
+      {
+        "z_nm": 127.0,
+        "half_width_nm": 3.2667,
+        "surface_area_nm2_per_nm_x": 4.2667,
+        "NH2": 0.061333,
+        "NH": 0.046,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.692667
+      },
+      {
+        "z_nm": 128.0,
+        "half_width_nm": 3.2333,
+        "surface_area_nm2_per_nm_x": 4.2333,
+        "NH2": 0.058667,
+        "NH": 0.044,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.697333
+      },
+      {
+        "z_nm": 129.0,
+        "half_width_nm": 3.2,
+        "surface_area_nm2_per_nm_x": 4.2,
+        "NH2": 0.056,
+        "NH": 0.042,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.702
+      },
+      {
+        "z_nm": 130.0,
+        "half_width_nm": 3.1667,
+        "surface_area_nm2_per_nm_x": 4.1667,
+        "NH2": 0.053333,
+        "NH": 0.04,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.706667
+      },
+      {
+        "z_nm": 131.0,
+        "half_width_nm": 3.1333,
+        "surface_area_nm2_per_nm_x": 4.1333,
+        "NH2": 0.050667,
+        "NH": 0.038,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.711333
+      },
+      {
+        "z_nm": 132.0,
+        "half_width_nm": 3.1,
+        "surface_area_nm2_per_nm_x": 4.1,
+        "NH2": 0.048,
+        "NH": 0.036,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.716
+      },
+      {
+        "z_nm": 133.0,
+        "half_width_nm": 3.0667,
+        "surface_area_nm2_per_nm_x": 4.0667,
+        "NH2": 0.045333,
+        "NH": 0.034,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.720667
+      },
+      {
+        "z_nm": 134.0,
+        "half_width_nm": 3.0333,
+        "surface_area_nm2_per_nm_x": 4.0333,
+        "NH2": 0.042667,
+        "NH": 0.032,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.725333
+      },
+      {
+        "z_nm": 135.0,
+        "half_width_nm": 3.0,
+        "surface_area_nm2_per_nm_x": 4.0,
+        "NH2": 0.04,
+        "NH": 0.03,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.73
+      },
+      {
+        "z_nm": 136.0,
+        "half_width_nm": 2.9667,
+        "surface_area_nm2_per_nm_x": 3.9667,
+        "NH2": 0.037333,
+        "NH": 0.028,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.734667
+      },
+      {
+        "z_nm": 137.0,
+        "half_width_nm": 2.9333,
+        "surface_area_nm2_per_nm_x": 3.9333,
+        "NH2": 0.034667,
+        "NH": 0.026,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.739333
+      },
+      {
+        "z_nm": 138.0,
+        "half_width_nm": 2.9,
+        "surface_area_nm2_per_nm_x": 3.9,
+        "NH2": 0.032,
+        "NH": 0.024,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.744
+      },
+      {
+        "z_nm": 139.0,
+        "half_width_nm": 2.8667,
+        "surface_area_nm2_per_nm_x": 3.8667,
+        "NH2": 0.029333,
+        "NH": 0.022,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.748667
+      },
+      {
+        "z_nm": 140.0,
+        "half_width_nm": 2.8333,
+        "surface_area_nm2_per_nm_x": 3.8333,
+        "NH2": 0.026667,
+        "NH": 0.02,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.753333
+      },
+      {
+        "z_nm": 141.0,
+        "half_width_nm": 2.8,
+        "surface_area_nm2_per_nm_x": 3.8,
+        "NH2": 0.024,
+        "NH": 0.018,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.758
+      },
+      {
+        "z_nm": 142.0,
+        "half_width_nm": 2.7667,
+        "surface_area_nm2_per_nm_x": 3.7667,
+        "NH2": 0.021333,
+        "NH": 0.016,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.762667
+      },
+      {
+        "z_nm": 143.0,
+        "half_width_nm": 2.7333,
+        "surface_area_nm2_per_nm_x": 3.7333,
+        "NH2": 0.018667,
+        "NH": 0.014,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.767333
+      },
+      {
+        "z_nm": 144.0,
+        "half_width_nm": 2.7,
+        "surface_area_nm2_per_nm_x": 3.7,
+        "NH2": 0.016,
+        "NH": 0.012,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.772
+      },
+      {
+        "z_nm": 145.0,
+        "half_width_nm": 2.6667,
+        "surface_area_nm2_per_nm_x": 3.6667,
+        "NH2": 0.013333,
+        "NH": 0.01,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.776667
+      },
+      {
+        "z_nm": 146.0,
+        "half_width_nm": 2.6333,
+        "surface_area_nm2_per_nm_x": 3.6333,
+        "NH2": 0.010667,
+        "NH": 0.008,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.781333
+      },
+      {
+        "z_nm": 147.0,
+        "half_width_nm": 2.6,
+        "surface_area_nm2_per_nm_x": 3.6,
+        "NH2": 0.008,
+        "NH": 0.006,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.786
+      },
+      {
+        "z_nm": 148.0,
+        "half_width_nm": 2.5667,
+        "surface_area_nm2_per_nm_x": 3.5667,
+        "NH2": 0.005333,
+        "NH": 0.004,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.790667
+      },
+      {
+        "z_nm": 149.0,
+        "half_width_nm": 2.5333,
+        "surface_area_nm2_per_nm_x": 3.5333,
+        "NH2": 0.002667,
+        "NH": 0.002,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.795333
+      },
+      {
+        "z_nm": 150.0,
+        "half_width_nm": 2.5,
+        "surface_area_nm2_per_nm_x": 3.5,
+        "NH2": 0.0,
+        "NH": 0.0,
+        "Si-N-Si": 0.2,
+        "Si-H": 0.8
+      }
+    ]
   }
 }
