@@ -51,8 +51,8 @@ S_P41(termination, θ_local) = S₀(termination) × (1 - θ_local/θ_sat)
 |-------------|--------------|------------|-------|
 | NH₂ | 0.85 | 1.0 | Chemisorption, dissociative |
 | NH | 0.60 | 1.0 | Chemisorption, dissociative |
-| Si-H | 0.15 | 0.5 | Weak chemisorption |
-|| Si-N-Si | 0.01 | 0.1 | Physisorption only ||
+| Si-H | 0.15 | 0.5 | Weak to barely chemisorption |
+| Si-N-Si | 0.01 | 0.1 | Physisorption only |
 
 ### Reaction Probability (upon sticking)
 | Surface | Reaction | Probability | Products |
