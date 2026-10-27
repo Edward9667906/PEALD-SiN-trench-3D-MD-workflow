@@ -116,8 +116,8 @@ LREAL = Auto
 |---------|-------------|--------------|------------|----------|-----------------|
 | NH₂ | -1.2 eV | -2.8 eV | 0.6 eV | 10¹³ | Siδ+-Nδ- |
 | NH | -0.9 eV | -2.5 eV | 0.8 eV | 10¹³ | |
-|| Si-N-Si | -0.3 eV | N/A | >2.0 eV | - | Physisorption only ||
-|| Si-H | -0.5 eV | -1.8 eV | 1.1 eV | 10¹² | Weak ||
+| Si-N-Si | -0.3 eV | N/A | >2.0 eV | - | Physisorption only |
+| Si-H | -0.5 eV | -1.8 eV | 1.1 eV | 10¹² | Weak |
 
 ---
 
