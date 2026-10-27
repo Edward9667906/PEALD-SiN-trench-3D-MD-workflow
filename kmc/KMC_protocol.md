@@ -38,8 +38,8 @@
 
 | Event | Reaction | Rate Expression | Parameters | Source |
 |-------|----------|-----------------|------------|--------|
-| **P41 Adsorption** | P41(g) + * → P41_chem* | k_ads = S_P41(term) × Γ_P41(z,t) / N_sites | S_P41: NH₂=0.85, NH=0.6, Si-H=0.15, Si-N-Si=0.01 | MD |
-| **P41 Physisorption** | P41(g) + Si-I* → P41_phys* | k_phys = S_phys × Γ_P41 / N_sites | S_phys = 0.4 on Si-I, 0.01 elsewhere | MD |
+| **P41 Adsorption (chemisorption)** | P41(g) + * → P41_chem* | k_ads = S_P41(term) × Γ_P41(z,t) / N_sites | S_P41: NH₂=0.85, NH=0.6, Si-H=0.0 (physisorption only), Si-N-Si=0.01 | MD |
+| **P41 Physisorption** | P41(g) + * → P41_phys* | k_phys = S_phys × Γ_P41 / N_sites | S_phys = 0.4 on Si-I, 0.05 on Si-H, 0.01 elsewhere | MD |
 | **Surface Diffusion (NH₂)** | NH₂* + * ↔ * + NH₂* | k_diff = ν₀ exp(-Eₐ/kT) | Eₐ=0.85 eV, ν₀=10¹³ Hz | DFT/MD |
 | **Surface Diffusion (NH)** | NH* + * ↔ * + NH* | k_diff = ν₀ exp(-Eₐ/kT) | Eₐ=1.1 eV | DFT/MD |
 | **Ligand Elimination** | P41_chem* + 2NH* → SiN_film* + 2HI(g) + H₂(g) | k_rxn = ν₀ exp(-Eₐ/kT) | Eₐ=1.2 eV, **rate-limiting** | DFT |

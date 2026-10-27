@@ -34,7 +34,7 @@
 | Boundary | Condition | Parameters |
 |----------|-----------|------------|
 | **Top Inlet (Z=350 nm)** | **Inflow** – Maxwellian flux | - P41 mole fraction: 0.005-0.02 (from flow rate)<br>- Total pressure: 10-22 Torr<br>- Gas temp: 423 K<br>- Bulk velocity: slight downward drift |
-| **Trench Walls** | **Diffuse Reflection + Surface Reaction** | - Thermal Accommodation: α=1.0<br>- **Sticking Coefficient (from MD)**:<br>  S_P41(NH₂) = f(T, coverage) — **high**<br>  S_P41(NH) = f(T, coverage) — **medium**<br>  S_P41(Si-H) = f(T, coverage) — **low to near zero**<br>  S_P41(Si-N-Si) ≈ 0.01 — **near zero**<br>- **Coverage-dependent**: S decreases as sites fill (Langmuir) |
+| **Trench Walls** | **Diffuse Reflection + Surface Reaction** | - Thermal Accommodation: α=1.0<br>- **Sticking Coefficient (from MD)**:<br>  S_P41(NH₂) = f(T, coverage) — **high** (chemisorption)<br>  S_P41(NH) = f(T, coverage) — **medium** (chemisorption)<br>  S_P41(Si-H) = f(T, coverage) — **low** (physisorption only, no reaction)<br>  S_P41(Si-N-Si) ≈ 0.01 — **near zero** (physisorption only)<br>- **Coverage-dependent**: S decreases as sites fill (Langmuir) |
 | **Trench Bottom** | Same as walls | Distinct termination map |
 | **Side Boundaries (X,Y)** | **Periodic** (trench array) | Symmetry: simulate half-trench (X≥0) |
 | **Outlet (Z=-50 nm)** | **Vacuum Pump** (open) | Absorbing boundary; tracks pumped P41 for mass balance |
@@ -51,7 +51,7 @@ S_P41(termination, θ_local) = S₀(termination) × (1 - θ_local/θ_sat)
 |-------------|--------------|------------|-------|
 | NH₂ | 0.85 | 1.0 | Chemisorption, dissociative |
 | NH | 0.60 | 1.0 | Chemisorption, dissociative |
-| Si-H | 0.15 | 0.5 | Weak to barely chemisorption |
+| Si-H | 0.05 | 0.1 | Physisorption only |
 | Si-N-Si | 0.01 | 0.1 | Physisorption only |
 
 ### Reaction Probability (upon sticking)
@@ -59,7 +59,7 @@ S_P41(termination, θ_local) = S₀(termination) × (1 - θ_local/θ_sat)
 |---------|----------|-------------|----------|
 | NH₂ | P41 + 2NH₂ → SiN₂ + 2HI + H₂ | 0.8 | Incorporated SiN, gas HI/H₂ |
 | NH | P41 + 2NH → SiN₂ + 2HI + H₂ | 0.6 | Incorporated SiN, gas HI/H₂ |
-| Si-H | P41 + Si-H → Si-I + HI + H₂ | 0.3 | Si-I termination, gas |
+| Si-H | P41 + Si-H → physisorbed P41* (no reaction) | 0.0 | Physisorbed, desorbs | No incorporation |
 | Si-I | P41 + Si-I → physisorbed layer | 0.4 | **Parasitic CVD** (vdW) |
 
 ---

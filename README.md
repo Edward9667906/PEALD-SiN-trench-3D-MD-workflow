@@ -64,7 +64,7 @@ KMC (Process scale, seconds-hours)
 ## Key Outputs
 | Output | Method | Use |
 |--------|--------|-----|
-|| SC_P41(NH₂), SC_P41(NH), SC_P41(Si-N-Si), SC_P41(Si-H) | DFT/MD | Primary input ||
+| SC_P41(NH₂), SC_P41(NH), SC_P41(Si-N-Si), SC_P41(Si-H) | DFT/MD | Primary input |
 | P41 flux vs depth z | DSMC | Transport profile |
 | Surface coverage θ(z, t_feed) | KMC | Conformality prediction |
 | Pinch-off time (cycles to closure) | KMC | Process window |
