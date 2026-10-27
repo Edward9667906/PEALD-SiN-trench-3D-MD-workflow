@@ -22,11 +22,11 @@
 ## 3D Trench Profile (Fixed Geometry)
 | Parameter | Value |
 |-----------|-------|
-|| Opening CD | 15 nm (Y direction) ||
-|| Depth | 150 nm (Z direction) ||
-|| Bottom Width | 5 nm (Y direction) ||
-|| Aspect Ratio | 10 (150/15) ||
-|| Sidewall Angle | 88.1° (symmetric taper, measured from horizontal) ||
+| Opening CD | 15 nm (Y direction) |
+| Depth | 150 nm (Z direction) |
+| Bottom Width | 5 nm (Y direction) |
+| Aspect Ratio | 10 (150/15) |
+| Sidewall Angle | 88.1° (symmetric taper, measured from horizontal) |
 
 **Profile Model**: 3D trench array, periodic in X (trench length), symmetry in Y (half-trench); Y-Z cross-section, Z positive downward
 
