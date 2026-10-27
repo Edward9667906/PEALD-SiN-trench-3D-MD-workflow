@@ -26,8 +26,8 @@
 |---------------------|------------|-----------|-------|
 | **NH₂-rich** | SiN(001) or amorphous SiNₓ, 2×2 supercell | N terminated with 2H | High H₂ flow, no inhibition |
 | **NH-rich** | Same slab, N terminated with 1H | N-H | Intermediate |
-|| **Si-N-Si (bridging)** | Bulk-like SiN, N 3-coordinated | N bonded to 2 Si | Low NHₓ, bottom of trench ||
-|| **Si-H** | Si terminated with H | Si-H | After etch, inhibition ||
+| **Si-N-Si (bridging)** | Bulk-like SiN, N 3-coordinated | N bonded to 2 Si | Low NHₓ, bottom of trench |
+| **Si-H** | Si terminated with H | Si-H | After etch, inhibition |
 
 **P41 Initial State**: Gas-phase SiH₂I₂, optimized geometry (tetrahedral Si, Si-I ~2.55 Å, Si-H ~1.5 Å)
 
@@ -117,12 +117,12 @@ LREAL = Auto
 | NH₂ | -1.2 eV | -2.8 eV | 0.6 eV | 10¹³ | Siδ+-Nδ- |
 | NH | -0.9 eV | -2.5 eV | 0.8 eV | 10¹³ | |
 | Si-N-Si | -0.3 eV | N/A | >2.0 eV | - | Physisorption only |
-| Si-H | -0.5 eV | -1.8 eV | 1.1 eV | 10¹² | Weak |
+| Si-H | -0.5 eV | -1.8 eV | 1.1 eV | 10¹² | Physisorption only |
 
 ---
 
 ## White-Box Analogy
-> DFT 就像**用量子力學算「鑰匙能不能插進鎖孔」**：P41 是鑰匙，NH₂/NH 是合適的鎖孔（化學鍵形成），Si-N-Si 是焊死的鎖孔（只能物理吸附），Si-H 是變形的鎖孔（勉強能插但很難轉動）。算出結合能、活化能障、嘗試頻率，才能告訴 MD 和 KMC：「這個表面好不好黏、黏了會不會反應、反應有多快」。
+> DFT 就像**用量子力學算「鑰匙能不能插進鎖孔」**：P41 是鑰匙，NH₂/NH 是合適的鎖孔（化學鍵形成），Si-N-Si 是焊死的鎖孔（只能物理吸附），Si-H 是嚴重變形的鎖孔（勉強能插但幾乎轉不動）。算出結合能、活化能障、嘗試頻率，才能告訴 MD 和 KMC：「這個表面好不好黏、黏了會不會反應、反應有多快」。
 
 ---
 
