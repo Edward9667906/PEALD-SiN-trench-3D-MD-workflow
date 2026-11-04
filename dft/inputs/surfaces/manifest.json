@@ -1,0 +1,204 @@
+{
+  "cif_path": "/Users/itchiu/PEALD SiN trench 3D modeling MD simulation workflow/dft/inputs/Si3N4.cif",
+  "slab_miller": [
+    0,
+    0,
+    1
+  ],
+  "slab_layers": 6,
+  "vacuum_A": 15.0,
+  "cell": [
+    [
+      7.60454444,
+      0.0,
+      0.0
+    ],
+    [
+      -3.8022722199999985,
+      6.585728669247708,
+      0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      45.978594939999994
+    ]
+  ],
+  "terminations": [
+    "NH2",
+    "NH",
+    "Si-N-Si",
+    "Si-H"
+  ],
+  "n_orientations": 6,
+  "files": [
+    {
+      "termination": "NH2",
+      "orientation": 1,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori1.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori1.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH2",
+      "orientation": 2,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori2.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori2.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH2",
+      "orientation": 3,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori3.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori3.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH2",
+      "orientation": 4,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori4.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori4.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH2",
+      "orientation": 5,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori5.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori5.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH2",
+      "orientation": 6,
+      "structure": "dft/inputs/surfaces/p41_on_NH2_ori6.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH2_ori6.in",
+      "natoms": 98
+    },
+    {
+      "termination": "NH",
+      "orientation": 1,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori1.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori1.in",
+      "natoms": 95
+    },
+    {
+      "termination": "NH",
+      "orientation": 2,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori2.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori2.in",
+      "natoms": 95
+    },
+    {
+      "termination": "NH",
+      "orientation": 3,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori3.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori3.in",
+      "natoms": 95
+    },
+    {
+      "termination": "NH",
+      "orientation": 4,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori4.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori4.in",
+      "natoms": 95
+    },
+    {
+      "termination": "NH",
+      "orientation": 5,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori5.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori5.in",
+      "natoms": 95
+    },
+    {
+      "termination": "NH",
+      "orientation": 6,
+      "structure": "dft/inputs/surfaces/p41_on_NH_ori6.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_NH_ori6.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 1,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori1.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori1.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 2,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori2.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori2.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 3,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori3.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori3.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 4,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori4.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori4.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 5,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori5.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori5.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-N-Si",
+      "orientation": 6,
+      "structure": "dft/inputs/surfaces/p41_on_Si_N_Si_ori6.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_N_Si_ori6.in",
+      "natoms": 95
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 1,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori1.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori1.in",
+      "natoms": 92
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 2,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori2.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori2.in",
+      "natoms": 92
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 3,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori3.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori3.in",
+      "natoms": 92
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 4,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori4.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori4.in",
+      "natoms": 92
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 5,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori5.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori5.in",
+      "natoms": 92
+    },
+    {
+      "termination": "Si-H",
+      "orientation": 6,
+      "structure": "dft/inputs/surfaces/p41_on_Si_H_ori6.xyz",
+      "qe_input": "dft/inputs/surfaces/p41_on_Si_H_ori6.in",
+      "natoms": 92
+    }
+  ]
+}

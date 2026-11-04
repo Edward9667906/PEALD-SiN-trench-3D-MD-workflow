@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>PEALD SiN Trench：DFT → MD 多尺度模擬工作流</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 24px; background: var(--card, #ffffff); color: var(--foreground, #111827); line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin-bottom: 8px; }
+  h2 { font-size: 1.125rem; border-bottom: 1px solid var(--border, #e5e7eb); padding-bottom: 4px; margin-top: 28px; }
+  .subtitle { color: var(--muted-foreground, #6b7280); font-size: 0.9rem; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.875rem; }
+  th, td { border: 1px solid var(--border, #e5e7eb); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; font-weight: 600; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .local { background: #dbeafe; color: #1e40af; }
+  .cluster { background: #fef3c7; color: #92400e; }
+  .flow { display: flex; gap: 24px; flex-wrap: wrap; margin: 20px 0; }
+  .lane { flex: 1; min-width: 260px; border: 1px solid var(--border, #e5e7eb); border-radius: 8px; padding: 12px; background: #fafafa; }
+  .lane h3 { margin-top: 0; font-size: 0.95rem; border-bottom: 2px solid var(--accent, #2563eb); padding-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .node { background: white; border: 1px solid var(--border, #e5e7eb); border-radius: 6px; padding: 10px; margin: 10px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .node h4 { margin: 0 0 6px 0; font-size: 0.9rem; color: var(--accent, #2563eb); }
+  .node p { margin: 0 0 6px 0; font-size: 0.85rem; }
+  .node .fmt { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; background: #f3f4f6; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-right: 6px; margin-bottom: 4px; }
+  .arrow { text-align: center; font-size: 1.2rem; color: #6b7280; margin: 8px 0; }
+  .sidecar { border-left: 3px solid var(--accent, #2563eb); padding: 10px; background: #eff6ff; margin: 12px 0; font-size: 0.875rem; }
+  .warning { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 10px; border-radius: 6px; margin: 12px 0; font-size: 0.875rem; }
+  .warning b { color: #7f1d1d; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.85rem; }
+  ul, ol { margin: 6px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+
+<h1>PEALD SiN Trench：DFT → MD 多尺度模擬工作流</h1>
+<div class="subtitle">軟體功能、資料格式、傳輸方式與運行位置（本機 Mac vs Linux 叢集）</div>
+
+<h2>1. 整體流程圖（橫向依賴）</h2>
+<div class="flow">
+  <!-- 本機泳道 -->
+  <div class="lane">
+    <h3><span style="font-size:0.8rem;">本機 (Mac)</span> 本機</h3>
+    <div class="node">
+      <h4>ASE (Python)</h4>
+      <p>建立 β-Si₃N₄ slab、5 種表面終端（NH₂/NH/Si-N-Si/Si≡N/Si-H）、放置 SiH₂I₂ 初始取向。</p>
+      <span class="fmt">.cif / .xyz / .pdb</span>
+      <span class="fmt">ASE Atoms</span>
+      <span class="fmt">JSON</span>
+      <p>產生 QE 輸入檔 <code>pw.scf.in</code> 與 LAMMPS 輸入檔 <code>in.*</code>、<code>.data</code>。</p>
+    </div>
+    <div class="arrow">↓ 檔案傳輸 (scp/rsync)</div>
+    <div class="node">
+      <h4>ASE 後處理</h4>
+      <p>讀取 LAMMPS 軌跡，計算 Sticking Coefficient、MSD、覆蓋率 θ，輸出 DSMC/KMC 所需參數。</p>
+      <span class="fmt">.dump / .xyz</span>
+      <span class="fmt">.log</span>
+      <span class="fmt">JSON / CSV</span>
+    </div>
+    <div class="arrow">↓ 讀取可視化</div>
+    <div class="node">
+      <h4>OVITO</h4>
+      <p>可視化原子軌跡、吸附結構、表面覆蓋率，輸出圖片/影片供報告。</p>
+      <span class="fmt">.xyz / .dump / .cif</span>
+    </div>
+  </div>
+
+  <!-- 中間傳輸 -->
+  <div class="lane" style="min-width:180px; display:flex; flex-direction:column; gap:10px; justify-content:center; align-items:center; border:none; background:transparent; padding:0;">
+    <div style="writing-mode: vertical-rl; text-orientation: mixed; font-weight:600; color:#6b7280; font-size:0.8rem;">scp / rsync / NFS</div>
+    <div style="font-size:2rem; color:#9ca3af;">↕</div>
+    <div style="writing-mode: vertical-rl; text-orientation: mixed; font-weight:600; color:#6b7280; font-size:0.8rem;">共享檔案系統</div>
+  </div>
+
+  <!-- 叢集泳道 -->
+  <div class="lane">
+    <h3><span style="font-size:0.8rem;">Linux 叢集 (SLURM/PBS)</span> 叢集</h3>
+    <div class="node">
+      <h4>Quantum ESPRESSO (DFT)</h4>
+      <p>0 K 靜態電子結構：結構弛豫、吸附能 <i>E</i><sub>ads</sub>、活化能 <i>E</i><sub>a</sub> (CI-NEB)、熱力學校正到 723 K。</p>
+      <span class="fmt">pw.scf.in</span>
+      <span class="fmt">.UPF (偽勢)</span>
+      <span class="fmt">pw.x / neb.x</span>
+      <p>輸出優化後結構與能量，交回 ASE。</p>
+    </div>
+    <div class="arrow">↓ 結構與參數</div>
+    <div class="node">
+      <h4>LAMMPS (MD) + ReaxFF</h4>
+      <p>723 K 下 P41 吸附/脫附、表面擴散、離子轟擊。ReaxFF 為 LAMMPS 的反應性力場參數檔（非獨立軟體）。</p>
+      <span class="fmt">in.si3n4_p41</span>
+      <span class="fmt">surface.data</span>
+      <span class="fmt">ffield.reax</span>
+      <p>輸出 <code>.dump</code> 軌跡與 <code>.log</code> 熱力學資料。</p>
+    </div>
+  </div>
+</div>
+
+<div class="sidecar">
+  <b>ReaxFF 定位：</b>ReaxFF 不是可執行程式，而是一組力場參數（<code>ffield.reax</code>），透過 <code>pair_style reax/c</code> 載入 LAMMPS。必須從文獻（如 Senftle 等 Si-O-N-H 系列）取得 Si–N–H–I 參數組並自行驗證。
+</div>
+
+<h2>2. 軟體與資料格式對照表</h2>
+<table>
+  <thead>
+    <tr><th>軟體 / 組件</th><th>角色</th><th>輸入格式</th><th>輸出格式</th><th>運行位置</th><th>關鍵設定</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>ASE</b> (Python)</td>
+      <td>結構建立、輸入產生、後處理分析</td>
+      <td>.cif, .xyz, .pdb, JSON</td>
+      <td>QE <code>.in</code>, LAMMPS <code>.in/.data</code>, JSON, CSV</td>
+      <td><span class="badge local">本機 Mac</span></td>
+      <td>Python 3.11+, ase 套件</td>
+    </tr>
+    <tr>
+      <td><b>Quantum ESPRESSO</b></td>
+      <td>DFT 0 K 吸附能、活化能、結構弛豫</td>
+      <td><code>pw.scf.in</code>, .UPF 偽勢檔</td>
+      <td><code>.out</code>, 電子密度、波函數、優化結構</td>
+      <td><span class="badge cluster">Linux 叢集</span></td>
+      <td>ecutwfc 50 Ry, k-point Γ, 15 Å 真空層</td>
+    </tr>
+    <tr>
+      <td><b>ReaxFF</b></td>
+      <td>MD 反應性力場參數（LAMMPS 插件級）</td>
+      <td><code>ffield.reax</code></td>
+      <td>(內建於 LAMMPS 計算)</td>
+      <td><span class="badge cluster">隨 LAMMPS 一同上傳</span></td>
+      <td>需 Si–N–H–I 參數組</td>
+    </tr>
+    <tr>
+      <td><b>LAMMPS</b></td>
+      <td>MD 723 K 吸附/脫附、擴散、離子轟擊</td>
+      <td><code>in.*</code>, <code>.data</code>, <code>ffield.reax</code></td>
+      <td><code>.dump</code> 軌跡, <code>.log</code> 熱力學, restart</td>
+      <td><span class="badge cluster">Linux 叢集</span></td>
+      <td>723 K NVT, dt=0.25 fs, 1–5 ns</td>
+    </tr>
+    <tr>
+      <td><b>OVITO</b></td>
+      <td>原子軌跡可視化、缺陷與覆蓋率分析</td>
+      <td>.xyz, .dump, .cif</td>
+      <td>圖片 (PNG), 影片 (MP4), 統計表</td>
+      <td><span class="badge local">本機 Mac</span></td>
+      <td>下載叢集 .dump 後本機開啟</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. 資料傳輸矩陣</h2>
+<table>
+  <thead><tr><th>從 → 到</th><th>檔案</th><th>傳輸方式</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td>ASE (本機) → QE (叢集)</td><td><code>pw.scf.in</code>, .UPF, 結構檔</td><td>scp / rsync / SFTP</td><td>上傳至叢集工作目錄，透過 SLURM 提交 <code>pw.x</code></td></tr>
+    <tr><td>QE (叢集) → ASE (本機)</td><td>優化結構 (.xyz/.cif), <i>E</i><sub>ads</sub>, <i>E</i><sub>a</sub></td><td>scp / rsync 下載</td><td>提取 <code>.out</code> 中的座標與能量，作為 MD 初始構型</td></tr>
+    <tr><td>ASE (本機) → LAMMPS (叢集)</td><td><code>in.*</code>, <code>.data</code>, <code>ffield.reax</code></td><td>scp / rsync / NFS 共享</td><td>ReaxFF 參數需與結構檔一同上傳</td></tr>
+    <tr><td>LAMMPS (叢集) → ASE (本機)</td><td><code>.dump</code>, <code>.log</code></td><td>scp / rsync 下載</td><td>軌跡檔可能較大，建議只下載關鍵幀或壓縮後傳輸</td></tr>
+    <tr><td>ASE (本機) → OVITO (本機)</td><td>.xyz / .dump / .cif</td><td>本機檔案直接開啟</td><td>無須網路傳輸</td></tr>
+  </tbody>
+</table>
+
+<h2>4. 運行位置總覽</h2>
+<table>
+  <thead><tr><th>位置</th><th>適合工作</th><th>不適合工作</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><span class="badge local">本機 (Mac)</span></td>
+      <td>ASE 建構結構、寫輸入檔、後處理分析、OVITO 可視化、小型測試</td>
+      <td>正式 DFT 生產計算、長時程 MD (＞1 ns)</td>
+      <td>Mac 散熱與核心數不足，QE/LAMMPS 在 macOS 效能遠低於 Linux 叢集，且風扇全速會影響其他工作</td>
+    </tr>
+    <tr>
+      <td><span class="badge cluster">Linux 叢集</span></td>
+      <td>QE 結構弛豫與 CI-NEB、LAMMPS 1–5 ns 生產 MD、大量 k-point 掃描</td>
+      <td>互動式結構建構、OVITO 視覺化編輯</td>
+      <td>多核心 MPI 並行、SLURM/PBS 排隊、較大記憶體與磁碟空間</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warning">
+  <b>打臉與邊界檢查（必讀）：</b>
+  <ul style="margin:6px 0; padding-left:18px;">
+    <li><b>不要在 Mac 上跑正式 DFT 生產計算：</b>算力與散熱不足，且 QE/VASP 在 macOS 效能遠低於 Linux 叢集。</li>
+    <li><b>ReaxFF 不是獨立軟體：</b>它是 <code>ffield.reax</code> 參數檔，必須透過 LAMMPS <code>pair_style reax/c</code> 呼叫，標準 Lennard-Jones 势場不含 Si–I 鍵，不可直接用。</li>
+    <li><b>0 K DFT 結果不可直接當 723 K 製程輸入：</b>kT at 723 K ≈ 0.062 eV，活化能偏差 0.1 eV 會導致速率差異達 5 倍，必須做 ZPE + 振動熵修正。</li>
+    <li><b>MD 時程（ps–ns）無法捕捉循環級 conformality 或 pinch-off：</b>那是 KMC 的範圍，MD 只負責輸出 Sticking Coefficient S(T, θ) 與表面擴散係數 D<sub>s</sub>。</li>
+  </ul>
+</div>
+
+<h2>5. 建議下一步（本機可立即開始）</h2>
+<ol>
+  <li>安裝環境：<code>brew install openmpi quantum-espresso lammps</code>，<code>conda create -n peald python=3.11</code>，<code>pip install ase ovito</code>。</li>
+  <li>用 ASE 撰寫 <code>scripts/build_surface.py</code>，自動產生 5 種終端的 Si₃N₄ slab 與 SiH₂I₂ 初始取向。</li>
+  <li>將 QE 輸入檔上傳到 Linux 叢集，跑 5 種終端的 <i>E</i><sub>ads</sub> 與 CI-NEB <i>E</i><sub>a</sub>。</li>
+  <li>取得 QE 優化結構後，用 ASE 產生 LAMMPS <code>.data</code>，搭配 ReaxFF 參數在叢集跑 723 K MD。</li>
+  <li>下載 <code>.dump</code> 回本機，用 ASE 算出 Sticking Coefficient，再用 OVITO 產出可視化報告。</li>
+</ol>
+
+</body>
+</html>
