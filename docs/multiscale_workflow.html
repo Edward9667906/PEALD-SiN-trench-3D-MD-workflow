@@ -2,12 +2,13 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<title>PEALD SiN Trench：DFT → MD 多尺度模擬工作流</title>
+<title>PEALD SiN Trench：DFT → MD → DSMC → KMC 多尺度模擬工作流</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 24px; background: var(--card, #ffffff); color: var(--foreground, #111827); line-height: 1.5; }
   h1 { font-size: 1.5rem; margin-bottom: 8px; }
   h2 { font-size: 1.125rem; border-bottom: 1px solid var(--border, #e5e7eb); padding-bottom: 4px; margin-top: 28px; }
+  h3 { font-size: 1rem; margin-top: 20px; margin-bottom: 8px; color: var(--accent, #2563eb); }
   .subtitle { color: var(--muted-foreground, #6b7280); font-size: 0.9rem; margin-bottom: 16px; }
   table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.875rem; }
   th, td { border: 1px solid var(--border, #e5e7eb); padding: 6px 8px; text-align: left; vertical-align: top; }
@@ -28,82 +29,152 @@
   .warning b { color: #7f1d1d; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #f3f4f6; padding: 1px 4px; border-radius: 3px; font-size: 0.85rem; }
   ul, ol { margin: 6px 0; padding-left: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 12px 0; }
+  .card { border: 1px solid var(--border, #e5e7eb); border-radius: 8px; padding: 12px; background: #fafafa; }
+  .card h4 { margin-top: 0; font-size: 0.9rem; border-bottom: 1px solid var(--border, #e5e7eb); padding-bottom: 4px; color: var(--foreground, #111827); }
+  .scale { font-size: 0.82rem; color: var(--muted-foreground, #6b7280); font-weight: 600; margin-bottom: 6px; }
 </style>
 </head>
 <body>
 
-<h1>PEALD SiN Trench：DFT → MD 多尺度模擬工作流</h1>
-<div class="subtitle">軟體功能、資料格式、傳輸方式與運行位置（本機 Mac vs Linux 叢集）</div>
+<h1>PEALD SiN Trench：DFT → MD → DSMC → KMC 多尺度模擬工作流</h1>
+<div class="subtitle">對齊 AGENTS.md：P41 (SiH₂I₂) 在 AR 10 溝槽內的擴散與吸附、黏著係數與 SiN 側壁一致性預報</div>
 
-<h2>1. 整體流程圖（橫向依賴）</h2>
-<div class="flow">
-  <!-- 本機泳道 -->
-  <div class="lane">
-    <h3><span style="font-size:0.8rem;">本機 (Mac)</span> 本機</h3>
-    <div class="node">
-      <h4>ASE (Python)</h4>
-      <p>建立 β-Si₃N₄ slab、5 種表面終端（NH₂/NH/Si-N-Si/Si≡N/Si-H）、放置 SiH₂I₂ 初始取向。</p>
-      <span class="fmt">.cif / .xyz / .pdb</span>
-      <span class="fmt">ASE Atoms</span>
-      <span class="fmt">JSON</span>
-      <p>產生 QE 輸入檔 <code>pw.scf.in</code> 與 LAMMPS 輸入檔 <code>in.*</code>、<code>.data</code>。</p>
-    </div>
-    <div class="arrow">↓ 檔案傳輸 (scp/rsync)</div>
-    <div class="node">
-      <h4>ASE 後處理</h4>
-      <p>讀取 LAMMPS 軌跡，計算 Sticking Coefficient、MSD、覆蓋率 θ，輸出 DSMC/KMC 所需參數。</p>
-      <span class="fmt">.dump / .xyz</span>
-      <span class="fmt">.log</span>
-      <span class="fmt">JSON / CSV</span>
-    </div>
-    <div class="arrow">↓ 讀取可視化</div>
-    <div class="node">
-      <h4>OVITO</h4>
-      <p>可視化原子軌跡、吸附結構、表面覆蓋率，輸出圖片/影片供報告。</p>
-      <span class="fmt">.xyz / .dump / .cif</span>
-    </div>
-  </div>
-
-  <!-- 中間傳輸 -->
-  <div class="lane" style="min-width:180px; display:flex; flex-direction:column; gap:10px; justify-content:center; align-items:center; border:none; background:transparent; padding:0;">
-    <div style="writing-mode: vertical-rl; text-orientation: mixed; font-weight:600; color:#6b7280; font-size:0.8rem;">scp / rsync / NFS</div>
-    <div style="font-size:2rem; color:#9ca3af;">↕</div>
-    <div style="writing-mode: vertical-rl; text-orientation: mixed; font-weight:600; color:#6b7280; font-size:0.8rem;">共享檔案系統</div>
-  </div>
-
-  <!-- 叢集泳道 -->
-  <div class="lane">
-    <h3><span style="font-size:0.8rem;">Linux 叢集 (SLURM/PBS)</span> 叢集</h3>
-    <div class="node">
-      <h4>Quantum ESPRESSO (DFT)</h4>
-      <p>0 K 靜態電子結構：結構弛豫、吸附能 <i>E</i><sub>ads</sub>、活化能 <i>E</i><sub>a</sub> (CI-NEB)、熱力學校正到 723 K。</p>
-      <span class="fmt">pw.scf.in</span>
-      <span class="fmt">.UPF (偽勢)</span>
-      <span class="fmt">pw.x / neb.x</span>
-      <p>輸出優化後結構與能量，交回 ASE。</p>
-    </div>
-    <div class="arrow">↓ 結構與參數</div>
-    <div class="node">
-      <h4>LAMMPS (MD) + ReaxFF</h4>
-      <p>723 K 下 P41 吸附/脫附、表面擴散、離子轟擊。ReaxFF 為 LAMMPS 的反應性力場參數檔（非獨立軟體）。</p>
-      <span class="fmt">in.si3n4_p41</span>
-      <span class="fmt">surface.data</span>
-      <span class="fmt">ffield.reax</span>
-      <p>輸出 <code>.dump</code> 軌跡與 <code>.log</code> 熱力學資料。</p>
-    </div>
-  </div>
-</div>
+<h2>1. 專案定義與固定條件</h2>
+<table>
+  <thead><tr><th>項目</th><th>數值 / 規定</th></tr></thead>
+  <tbody>
+    <tr><td>反應物</td><td>P41 = SiH₂I₂ (diiodosilane, DIS)；N₂ / H₂ plasma</td></tr>
+    <tr><td>反應器</td><td>300 mm Si 單 wafer 四站 (RC) 室體，帶淋雨頭，懸懸直徑 320 mm</td></tr>
+    <tr><td>等離子體</td><td>13.56 MHz 連續波頂部供電 CCP，RF 功率 300–700 W</td></tr>
+    <tr><td>壓力</td><td>10–22 Torr（製程視窗）；<b>12 Torr = 目前設計點</b>，所有傳輸推導皆以此為準</td></tr>
+    <tr><td>間隙</td><td>9–12 mm</td></tr>
+    <tr><td>溫度</td><td>懸溫 450 °C (723 K)；淋雨頭溫度 150 °C (423 K)</td></tr>
+    <tr><td>P41 供氣時間</td><td>可變，典型 0.3–1.5 s</td></tr>
+    <tr><td>ALD 迴路</td><td>P41 供氣 → N₂ 洗氣 → N₂ / H₂ RF 開 → N₂ 洗氣；<br>含 N₂ 抑制選項：預 N₂ 僅處理 → P41 供氣 → N₂ 洗氣 → N₂ / H₂ RF 開 → N₂ 洗氣</td></tr>
+    <tr><td>開口 CD (Y 方向)</td><td>15 nm（頂寬）</td></tr>
+    <tr><td>底寬 (Y 方向)</td><td>5 nm（錐形）</td></tr>
+    <tr><td>深度 (Z 方向)</td><td>150 nm，Z 正向向下</td></tr>
+    <tr><td>長度 (X 方向)</td><td>110–132 nm，沿 X 週期邊界</td></tr>
+    <tr><td>側壁角度</td><td>88.1°（對稱錐度，以水平面量測）</td></tr>
+    <tr><td>縱橫比</td><td>AR = 10 (150 / 15)</td></tr>
+    <tr><td>陣列間距</td><td>44–48 nm 中心至中心，Y 方向</td></tr>
+    <tr><td>半溝槽慣例</td><td>以溝槽中心線為 Y=0，頂面為 Z=0；模擬 Y=0 至 7.5 nm (頂) 與 Y=0 至 2.5 nm (底)；Y=0 為對稱平面</td></tr>
+  </tbody>
+</table>
 
 <div class="sidecar">
-  <b>ReaxFF 定位：</b>ReaxFF 不是可執行程式，而是一組力場參數（<code>ffield.reax</code>），透過 <code>pair_style reax/c</code> 載入 LAMMPS。必須從文獻（如 Senftle 等 Si-O-N-H 系列）取得 Si–N–H–I 參數組並自行驗證。
+  <b>白箱比喻：</b>3D profile 就像蓋房子的圖紙：定義溝槽長什麼樣（X 方向 110–132 nm、Y 方向開口寬 15 nm / 底寬 5 nm、Z 方向深 150 nm）、牆壁貼什麼磁磚（NH₂、NH、Si-N-Si、Si-H 終端）、每平方釘幾顆釘（晶格常數 0.3 nm）。DFT/MD 告訴你每種磁磚「黏不黏 P41」，DSMC 算「風箱吹進去多少 P41 能到各深度」，KMC 算「貼完幾層磁磚會不會蓋死門口」。
 </div>
 
-<h2>2. 軟體與資料格式對照表</h2>
+<h2>2. 三種表面終端案例（關鍵變數）</h2>
+<p>終端變更不得改變幾何。四種且只有四種終端類型：<b>NH₂、NH、Si-N-Si、Si-H</b>。覆蓋率定義為各深度物理表面面積的分數，每個 mesh facet 依其 centroid 深度與案例特定分數指派終端。STL 不可靠保存 per-facet 標籤，故須另寫 <code>profile/surface_terminations.json</code>（keyed by STL filename 與 facet index），三案例 STL 幾何必須完全相同。</p>
+
 <table>
-  <thead>
-    <tr><th>軟體 / 組件</th><th>角色</th><th>輸入格式</th><th>輸出格式</th><th>運行位置</th><th>關鍵設定</th></tr>
-  </thead>
+  <thead><tr><th>案例</td><td>檔案</td><td>H₂ 流量</td><td>終端規則</th></tr></thead>
   <tbody>
+    <tr>
+      <td>Case 1 — High H₂</td>
+      <td><code>profile/surface_high_h2.stl</code></td>
+      <td>H₂ &gt; 80 sccm</td>
+      <td>NH₂ 與 NH 從 Z=0 至 150 nm 逐漸減少；Si-N-Si 與深度無關（常數）；Z=0 處 NH₂ 與 NH 與 H₂ 流量相對於設定高 H₂ 參考流量成正比；Si-H 填補剩餘覆蓋。</td>
+    </tr>
+    <tr>
+      <td>Case 2 — Medium-to-Low H₂</td>
+      <td><code>profile/surface_medium_low_h2.stl</code></td>
+      <td>10 &lt; H₂ &lt; 20 sccm</td>
+      <td>NH₂ 與 NH 從 Z=0 至 150 nm 逐漸減少，且 Z=0 處兩者皆低於 Case 1，隨 H₂ 流量相對於參考流量縮放；Si-N-Si 與深度無關（常數），高於 Case 1，且與 H₂ 流量相對於參考流量成反比縮放；Si-H 填補剩餘。</td>
+    </tr>
+    <tr>
+      <td>Case 3 — High H₂ + N₂ inhibition</td>
+      <td><code>profile/surface_high_h2_n2_inhibition.stl</code></td>
+      <td>H₂ &gt; 80 sccm（Case 1 參考條件）</td>
+      <td>Z=0–30 nm：NH₂ 與 NH 隨深度逐漸增加，Si-N-Si 隨深度逐漸減少（N₂ inhibition 將部分 NH₂/NH 轉為 Si-N-Si）；Z=30–150 nm：NH₂ 與 NH 逐漸減少，Si-N-Si 與深度無關；Z &gt; 30 nm 處四種覆蓋率必須與 Case 1 在同一 H₂ 流量下完全一致；Z=0 處 NH₂ 與 NH 必須嚴格介於 Case 1 與 Case 2 之間。</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>覆蓋率範圍 [0, 1]；每個深度四個分數之和必須在數值容差內等於 1。Si-H 設為 NH₂、NH、Si-N-Si 之後的非負餘項。</li>
+  <li>拒絕無效輸入，不可靜默裁剪或重歸一化。</li>
+  <li>NH₂ 與 NH 隨深度平滑變化，遵循各案例所述遞增/遞減趨勢；插值必須具決定性。</li>
+  <li>不在此處固定絕對覆蓋率數值；H₂ 流量、參考流量與已校準參考覆蓋率作為腳本輸入/設定，不可編造數字。</li>
+  <li>N₂ inhibition 劑量表達為頂部 0–30 nm 剖面中的 NH₂/NH 分數減少量。</li>
+</ul>
+
+<h2>3. 必須捕捉的物理機制</h2>
+<ol>
+  <li><b>SC 依賴性：</b>P41 在 NHₓ (NH₂、NH) 上 SC 高（透過 Si-N 鍵化學吸附），在 Si-N-Si / Si-H 上 SC 低。</li>
+  <li><b>通量耗竭：</b>頂部高 SC 導致前驅體在到達底部前被消耗。</li>
+  <li><b>Knudsen 擴散：</b>λ(P41 in N₂/H₂) ≈ 5.4 µm at 12 Torr, 723 K → Kn = λ/CD ≈ 360 ≫ 1（自由分子流；每 150 nm 穿越的氣相碰撞機率 ≈ 2.8 %）。</li>
+  <li><b>N₂ 抑制效應：</b>降低頂部 NHₓ → 降低 SC → 前驅體穿透更深 → 底部覆蓋更佳。</li>
+  <li><b>Pinch-off 風險：</b>頂部角落因局部覆蓋高 + 寄生 CVD 過長而過度生長，可能封閉開口。</li>
+</ol>
+
+<h2>4. 順序耦合工作流（DFT → MD → DSMC → KMC）</h2>
+<p style="text-align:center; font-size:1.2rem; margin:16px 0; color:#6b7280;">DFT (0 K, static) &nbsp;↓&nbsp; MD (723 K, 1–5 ns) &nbsp;↓&nbsp; DSMC (Feature scale, Kn≫1, µs–ms) &nbsp;↓&nbsp; KMC (Process scale, s–h)</p>
+
+<div class="grid3">
+  <div class="card">
+    <h4>DFT</h4>
+    <div class="scale">Scale: Å~nm · 0 K 靜態 · 電子結構</div>
+    <p><b>IC：</b>帶四種終端類型之一與上述覆蓋率剖面的表面板，晶格常數來自 Si₃N₄。</p>
+    <p><b>BC：</b>週期 slab，真空 15 Å，偶極修正。</p>
+    <p><b>輸出：</b>四種終端上的 SC(E_ads, 能障)；作為 MD/DSMC 輸入。</p>
+  </div>
+  <div class="card">
+    <h4>MD</h4>
+    <div class="scale">Scale: nm · ps–ns · 723 K NVT/NPT</div>
+    <p><b>IC：</b>DFT 松弛表面 + P41 氣相 (10–22 Torr)。</p>
+    <p><b>BC：</b>側向週期，固定底層，熱溫。</p>
+    <p><b>輸出：</b>驗證後的 SC(T, 離子輔助) 與四種終端的吸附行為；提供 DSMC sticking BC 與 KMC 脫附率。</p>
+  </div>
+  <div class="card">
+    <h4>DSMC</h4>
+    <div class="scale">Scale: 空間 10 nm~100 µm · µs–ms · Kn≫1</div>
+    <p><b>IC：</b>溝槽幾何：15 nm 開口 CD 沿 Y / 150 nm 深度沿 Z / 5 nm 底寬沿 Y；X 為溝槽長度週期方向。</p>
+    <p><b>BC：</b>頂界面：P41 Maxwell 通量，p_P41(t) ~ 0.4 mTorr (清淨表面) 升至 ~26 mTorr (飽和)；總室壓 12 Torr <b>不是</b> 前驅體分壓，前驅體供氣受限（詳見 <code>dsmc/dsmc_setup.py</code>）。牆面：漫反射，熱調和係數 1.0，Sticking Coefficient 依 DFT/MD 的 Langmuir 模型。</p>
+    <p><b>輸出：</b>P41 flux(z)、各深度能量/角度分佈。</p>
+  </div>
+  <div class="card">
+    <h4>KMC</h4>
+    <div class="scale">Scale: 製程秒–小時 · 站點層級</div>
+    <p><b>IC：</b>來自 <code>profile/site_map.json</code> 的站點圖與所選 H₂ 案例的連續終端剖面。</p>
+    <p><b>BC：</b>來自 DSMC 的 P41 flux(z)，來自 MD 的脫附率，沿 X 週期。</p>
+    <p><b>輸出：</b>覆蓋率 θ(z, t_feed)、側壁一致性、pinch-off 預測、逐層生長幀與三種 H₂ 案例動畫。</p>
+  </div>
+</div>
+
+<h3>4.1 DSMC 網格規格（建議 Cartesian Grid）</h3>
+<ul>
+  <li>X: 0 至 110–132 nm，格徑 5 nm，格數 22–27（週期）</li>
+  <li>Y: 0 至 7.5 nm（半溝槽），格徑 1.5 nm，格數 5（Y=0 對稱）</li>
+  <li>Z: -50 至 150 nm，格徑 5 nm，格數 40</li>
+</ul>
+<p><b>非結構替代：</b>貼合溝槽牆面的四面體網格，約 50,000 個細胞，牆面邊界層細化 1 nm。</p>
+
+<h3>4.2 KMC 站點圖（Site Map）</h3>
+<ul>
+  <li>晶格常數：a = 0.3 nm (Si-N 鍵長)</li>
+  <li>站點密度：約 11 sites/nm² (方形晶格)</li>
+  <li>半溝槽內部表面面積（單位 X 長度）：約 (150 nm 側壁 + 2.5 nm 底) × X 長度</li>
+  <li>X=110–132 nm 時，約 185,000–222,000 個站點 (11 sites/nm²)；實際站點數視晶格離散化而定</li>
+</ul>
+<p>座標：X 沿溝槽長度，Y 橫跨寬度，Z 沿深度向下。站點格式範例：</p>
+<p><code>{"id":0,"x":0.0,"y":7.5,"z":0.0,"type":"top_corner","neighbors":[1,500]}</code></p>
+
+<h2>5. 軟體與資料格式對照表</h2>
+<table>
+  <thead><tr><th>軟體 / 組件</th><th>角色</th><th>輸入格式</th><th>輸出格式</th><th>運行位置</th><th>關鍵設定</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>Nemotron Parse 2.0</b></td>
+      <td>PDF → surface_map.json / kmc_params.json 結構化萃取</td>
+      <td>PDF (/input/pdfs/ 或使用者提供 URL)</td>
+      <td><code>profile/surface_map.json</code>, <code>profile/kmc_params.json</code></td>
+      <td><span class="badge local">本機 / 雲端解析</span></td>
+      <td>端掃描影像需 OCR 回退並準確度檢查</td>
+    </tr>
     <tr>
       <td><b>ASE</b> (Python)</td>
       <td>結構建立、輸入產生、後處理分析</td>
@@ -122,7 +193,7 @@
     </tr>
     <tr>
       <td><b>ReaxFF</b></td>
-      <td>MD 反應性力場參數（LAMMPS 插件級）</td>
+      <td>MD 反應性力場參數 (LAMMPS 插件級)</td>
       <td><code>ffield.reax</code></td>
       <td>(內建於 LAMMPS 計算)</td>
       <td><span class="badge cluster">隨 LAMMPS 一同上傳</span></td>
@@ -137,6 +208,22 @@
       <td>723 K NVT, dt=0.25 fs, 1–5 ns</td>
     </tr>
     <tr>
+      <td><b>DSMC</b></td>
+      <td>自由分子流氣相傳輸，P41 flux(z)</td>
+      <td>trench.stl / dsmc_mesh.vtk, surface_terminations.json</td>
+      <td>P41 flux vs Z, 能量/角度分佈</td>
+      <td><span class="badge cluster">Linux 叢集</span></td>
+      <td>Kn≫1, 漫反射, 熱調和=1.0, Langmuir sticking</td>
+    </tr>
+    <tr>
+      <td><b>KMC</b></td>
+      <td>站點層級覆蓋率、一致性、pinch-off、生長動畫</td>
+      <td>site_map.json, surface_map.json, DSMC flux(z)</td>
+      <td>MP4 動畫, PNG 幀, film_thickness_vs_depth.png, conformality_vs_cycle.png, animation_summary.json</td>
+      <td><span class="badge cluster">Linux 叢集</span></td>
+      <td>秒–小時, 週期 X</td>
+    </tr>
+    <tr>
       <td><b>OVITO</b></td>
       <td>原子軌跡可視化、缺陷與覆蓋率分析</td>
       <td>.xyz, .dump, .cif</td>
@@ -147,55 +234,77 @@
   </tbody>
 </table>
 
-<h2>3. 資料傳輸矩陣</h2>
+<h2>6. 資料傳輸矩陣</h2>
 <table>
   <thead><tr><th>從 → 到</th><th>檔案</th><th>傳輸方式</th><th>說明</th></tr></thead>
   <tbody>
     <tr><td>ASE (本機) → QE (叢集)</td><td><code>pw.scf.in</code>, .UPF, 結構檔</td><td>scp / rsync / SFTP</td><td>上傳至叢集工作目錄，透過 SLURM 提交 <code>pw.x</code></td></tr>
-    <tr><td>QE (叢集) → ASE (本機)</td><td>優化結構 (.xyz/.cif), <i>E</i><sub>ads</sub>, <i>E</i><sub>a</sub></td><td>scp / rsync 下載</td><td>提取 <code>.out</code> 中的座標與能量，作為 MD 初始構型</td></tr>
+    <tr><td>QE (叢集) → ASE (本機)</td><td>優化結構 (.xyz/.cif), <i>E</i><sub>ads</sub>, <i>E</i><sub>a</sub></td><td>scp / rsync 下載</td><td>從 <code>.out</code> 提取座標與能量，作為 MD 初始構型</td></tr>
     <tr><td>ASE (本機) → LAMMPS (叢集)</td><td><code>in.*</code>, <code>.data</code>, <code>ffield.reax</code></td><td>scp / rsync / NFS 共享</td><td>ReaxFF 參數需與結構檔一同上傳</td></tr>
     <tr><td>LAMMPS (叢集) → ASE (本機)</td><td><code>.dump</code>, <code>.log</code></td><td>scp / rsync 下載</td><td>軌跡檔可能較大，建議只下載關鍵幀或壓縮後傳輸</td></tr>
-    <tr><td>ASE (本機) → OVITO (本機)</td><td>.xyz / .dump / .cif</td><td>本機檔案直接開啟</td><td>無須網路傳輸</td></tr>
+    <tr><td>ASE / DSMC / KMC → 本機可視化</td><td>.xyz / .dump / .cif / MP4 / PNG</td><td>本機檔案直接開啟</td><td>無須網路傳輸</td></tr>
+    <tr><td>PDF → Nemotron Parse 2.0</td><td>/input/pdfs/*.pdf</td><td>本機讀取或使用者提供 URL</td><td>輸出 <code>profile/surface_map.json</code> 與 <code>profile/kmc_params.json</code></td></tr>
   </tbody>
 </table>
 
-<h2>4. 運行位置總覽</h2>
-<table>
-  <thead><tr><th>位置</th><th>適合工作</th><th>不適合工作</th><th>理由</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><span class="badge local">本機 (Mac)</span></td>
-      <td>ASE 建構結構、寫輸入檔、後處理分析、OVITO 可視化、小型測試</td>
-      <td>正式 DFT 生產計算、長時程 MD (＞1 ns)</td>
-      <td>Mac 散熱與核心數不足，QE/LAMMPS 在 macOS 效能遠低於 Linux 叢集，且風扇全速會影響其他工作</td>
-    </tr>
-    <tr>
-      <td><span class="badge cluster">Linux 叢集</span></td>
-      <td>QE 結構弛豫與 CI-NEB、LAMMPS 1–5 ns 生產 MD、大量 k-point 掃描</td>
-      <td>互動式結構建構、OVITO 視覺化編輯</td>
-      <td>多核心 MPI 並行、SLURM/PBS 排隊、較大記憶體與磁碟空間</td>
-    </tr>
-  </tbody>
-</table>
-
-<div class="warning">
-  <b>打臉與邊界檢查（必讀）：</b>
-  <ul style="margin:6px 0; padding-left:18px;">
-    <li><b>不要在 Mac 上跑正式 DFT 生產計算：</b>算力與散熱不足，且 QE/VASP 在 macOS 效能遠低於 Linux 叢集。</li>
-    <li><b>ReaxFF 不是獨立軟體：</b>它是 <code>ffield.reax</code> 參數檔，必須透過 LAMMPS <code>pair_style reax/c</code> 呼叫，標準 Lennard-Jones 势場不含 Si–I 鍵，不可直接用。</li>
-    <li><b>0 K DFT 結果不可直接當 723 K 製程輸入：</b>kT at 723 K ≈ 0.062 eV，活化能偏差 0.1 eV 會導致速率差異達 5 倍，必須做 ZPE + 振動熵修正。</li>
-    <li><b>MD 時程（ps–ns）無法捕捉循環級 conformality 或 pinch-off：</b>那是 KMC 的範圍，MD 只負責輸出 Sticking Coefficient S(T, θ) 與表面擴散係數 D<sub>s</sub>。</li>
-  </ul>
+<h2>7. 輸出檔案總覽</h2>
+<p>由 <code>python scripts/generate_profile.py</code> 產生：</p>
+<ul>
+  <li><code>profile/trench.stl</code> | STL ASCII | DSMC 幾何</li>
+  <li><code>profile/trench.obj</code> | OBJ | 視覺化</li>
+  <li><code>profile/site_map.json</code> | JSON | KMC 晶格</li>
+  <li><code>profile/surface_map.json</code> | JSON | DSMC BC、KMC IC</li>
+  <li><code>profile/dsmc_mesh.vtk</code> | VTK | DSMC 非結構網格</li>
+  <li><code>profile/mesh_info.json</code> | JSON | 網格元資料</li>
+</ul>
+<p>由 <code>python scripts/generate_surface_terminations.py</code> 產生：</p>
+<ul>
+  <li><code>profile/surface_high_h2.stl</code> | STL | 高 H₂ 終端案例</li>
+  <li><code>profile/surface_medium_low_h2.stl</code> | STL | 中低 H₂ 終端案例</li>
+  <li><code>profile/surface_high_h2_n2_inhibition.stl</code> | STL | 高 H₂ + N₂ 抑制</li>
+  <li><code>profile/surface_terminations.json</code> | JSON | 每案例覆蓋率剖面與 facet 標籤</li>
+</ul>
+<p>KMC 生長視覺化與比較結果：</p>
+<ul>
+  <li><code>kmc/results/animations/high_h2.mp4</code>, <code>medium_low_h2.mp4</code>, <code>high_h2_n2_inhibition.mp4</code> | MP4 | 溝槽內逐層生長，每案例一支動畫</li>
+  <li><code>kmc/results/animations/<case>/</code> | PNG 幀 | 用於製作動畫的 cycle-indexed 幀</li>
+  <li><code>kmc/results/animation_summary.json</code> | JSON | 模擬輸入、cycle 範圍、厚度/一致性結果、pinch-off 狀態/時間</li>
+  <li><code>kmc/results/film_thickness_vs_depth.png</code> 與 <code>kmc/results/conformality_vs_cycle.png</code> | PNG | 交叉案例定量比較</li>
+</ul>
+<div class="sidecar">
+  <b>動畫規範：</b>三案例使用相同幾何、空間縮放、鏡頭/視角與 cycle 檢查點，以便直接比較生長與一致性。每一幀必須標明案例與 ALD cycle，並顯示溝槽內（含側壁與底部）的膜厚。不得將檢查點間的生長描繪為實測或模擬數據。動畫是經驗證 KMC 輸出的視覺化，不替代定量一致性與 pinch-off 結果；未校準輸入不得編造數值。
 </div>
 
-<h2>5. 建議下一步（本機可立即開始）</h2>
-<ol>
-  <li>安裝環境：<code>brew install openmpi quantum-espresso lammps</code>，<code>conda create -n peald python=3.11</code>，<code>pip install ase ovito</code>。</li>
-  <li>用 ASE 撰寫 <code>scripts/build_surface.py</code>，自動產生 5 種終端的 Si₃N₄ slab 與 SiH₂I₂ 初始取向。</li>
-  <li>將 QE 輸入檔上傳到 Linux 叢集，跑 5 種終端的 <i>E</i><sub>ads</sub> 與 CI-NEB <i>E</i><sub>a</sub>。</li>
-  <li>取得 QE 優化結構後，用 ASE 產生 LAMMPS <code>.data</code>，搭配 ReaxFF 參數在叢集跑 723 K MD。</li>
-  <li>下載 <code>.dump</code> 回本機，用 ASE 算出 Sticking Coefficient，再用 OVITO 產出可視化報告。</li>
-</ol>
+<h2>8. 打臉與邊界檢查（必讀）</h2>
+<ul>
+  <li><b>不要用 DFT 算巨觀覆蓋率：</b>DFT 尺度為 Å~nm、0 K 靜態，不可直接當 723 K 製程輸入或宏觀 θ(z,t)；kT at 723 K ≈ 0.062 eV，活化能偏差 0.1 eV 會導致速率差異達 5 倍，必須做 ZPE + 振動熵修正。</li>
+  <li><b>DSMC 必須滿足 Kn≫1：</b>若提議尺度違反自由分子流假設，須立即推回並改用連續體方法；氣相碰撞機率每 150 nm 穿越約 2.8 %，不可誤用常壓 DSMC。</li>
+  <li><b>MD 時程 (ps–ns) 無法捕捉循環級 conformality 或 pinch-off：</b>那是 KMC 範圍，MD 僅負責輸出 Sticking Coefficient S(T, θ) 與表面擴散係數 D<sub>s</sub>。</li>
+  <li><b>終端種類固定為四種：</b>NH₂、NH、Si-N-Si、Si-H；不得出現第五種（如 Si≡N），不得改變幾何以配合終端。</li>
+  <li><b>幾何不得隨意變更：</b>CD 15 nm / 深度 150 nm 除非明確宣告；否則違反 AGENTS.md 固定幾何。</li>
+  <li><b>不得編造未校準輸入：</b>覆蓋率、conformality、pinch-off 時間皆須來自驗證過的 KMC 輸出；缺項須標註「不可用 / 未校準」。</li>
+  <li><b>ReaxFF 不是獨立軟體：</b>它是 <code>ffield.reax</code> 參數檔，需透過 LAMMPS <code>pair_style reax/c</code> 呼叫。</li>
+  <li><b>不要在 Mac 上跑正式 DFT 生產計算：</b>算力與散熱不足，QE/LAMMPS 在 macOS 效能遠低於 Linux 叢集。</li>
+</ul>
+
+<h2>9. 工作空間慣例</h2>
+<ul>
+  <li>幾何檔案重新產生：<code>python scripts/generate_profile.py</code></li>
+  <li>表面終端案例產生：<code>python scripts/generate_surface_terminations.py</code></li>
+  <li>KMC 動畫必須從 cycle-indexed 模擬快照產生，三種終端案例皆需；隨影片一併保留底層快照與定量比較輸出。</li>
+  <li><code>site_map.json</code> (334 MB) 未納入版本控制，超過 GitHub 100 MB 上限。</li>
+  <li>術語：P41 = SiH₂I₂，AR = Aspect Ratio，SC = Sticking Coefficient。</li>
+  <li>單位：nm, Torr, K, eV, s。</li>
+</ul>
+
+<h2>10. 文件解析子任務 (Nemotron Parse 2.0)</h2>
+<p><b>目的：</b>自動從實驗報告/製程紀錄 PDF 提取表面終端分數、製程參數，並產生 <code>surface_map.json</code> 與 <code>kmc_params.json</code> 供 DSMC/KMC 耦合使用。</p>
+<ul>
+  <li><b>輸入：</b>工作區 <code>/input/pdfs/</code> 中的 PDF，或使用者提供的 URL。</li>
+  <li><b>輸出：</b><code>profile/surface_map.json</code> (三種 H₂ 案例的連續覆蓋率剖面) 與 <code>profile/kmc_params.json</code> (供氣時間、溫度、壓力、N₂ 抑制劑量)。</li>
+  <li><b>結構要求：</b><code>surface_map.json</code> 鍵為 <code>high_h2</code>、<code>medium_low_h2</code>、<code>high_h2_n2_inhibition</code>；每個案例含 0–150 nm 的連續深度剖面，且正好包含 NH₂、NH、Si-N-Si、Si-H，所有分數在 [0, 1] 且於每個深度加總為 1。Case 3 剖面需含 30 nm 轉換，且 Z &gt; 30 nm 處與 Case 1 在同一 H₂ 流量下完全一致。<code>kmc_params.json</code> 鍵：<code>p41_feed_time_s</code>、<code>temperature_K</code>、<code>pressure_Torr</code>、<code>n2_inhibition_dose</code>、<code>surface_termination</code>。</li>
+  <li><b>執行步驟：</b>驗證 PDF 可讀性 → 萃取已校準終端覆蓋率與 H₂ 流量/參考輸入 → 保留連續深度依賴與 Case 3 的 30 nm 轉換，不分箱、不重歸一化、不推斷缺失覆蓋率 → 從製程表格推導 kmc_params (供氣時間、723 K、10–22 Torr) → 寫入兩個 JSON → 與 AGENTS.md 規格做 schema 驗證；任何分數超出 [0,1]、加總不為 1 或缺少必要輸入時，拒絕並要求更正。</li>
+</ul>
 
 </body>
 </html>
