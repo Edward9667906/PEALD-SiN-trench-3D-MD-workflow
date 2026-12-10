@@ -1,0 +1,93 @@
+! Test 2 — SiH2I2 (P41) gas-phase molecule, relax, Quantum ESPRESSO (pw.x) 7.5
+! Goal: DFT and MD simulation with Quantum ESPRESSO and LAMMPS
+! Repo: https://github.com/Edward9667906/PEALD-SiN-trench-3D-MD-workflow
+! Purpose: the gas-phase total energy E(P41 gas) from this run is the
+!   reference subtracted in every later adsorption energy:
+!   E_ads = E(slab+P41) - E(slab) - E(P41 gas)
+!   Do NOT use this energy for adsorption until Test 1 has passed
+!   (see qe-step-by-step-guide.md, section 1) and the checks in
+!   section 2-3 of that guide pass for this run.
+!
+! HOW TO RUN (workstation, MPI build):
+!   1. Download PBE pseudopotentials for Si, H and I from the SAME
+!      SSSP precision library set used for Test 1, and put them in
+!      ./pseudo/ (one level up from the test2-sih2i2/ folder, as in
+!      the guide's folder layout). Suggested names:
+!        Si.pbe-n-kjpaw_psl.1.0.0.UPF
+!        H.pbe-rrkjus_psl.1.0.0.UPF
+!        I.pbe-n-kjpaw_psl.1.0.0.UPF
+!      If a file you downloaded has a different name, change ONLY the
+!      ATOMIC_SPECIES line below to match the file you actually have.
+!      The name in the file must match the downloaded file exactly.
+!   2. cd test2-sih2i2
+!      mpirun -np 4 pw.x -in test2-sih2i2.in > test2-sih2i2.out
+!   3. grep "!    total energy" test2-sih2i2.out
+!      (take the LAST one — the relaxed energy — and record it with
+!      the cutoff and box size in notes.md)
+!
+! GEOMETRY (already built in, no need to hand-calculate):
+!   Si at the centre of a 15 Angstrom cubic box; H and I on the four
+!   tetrahedral directions, so every H-Si-H / I-Si-I / H-Si-I angle
+!   is 109.47 degrees. Verified before writing this file:
+!     Si-H = 1.48 Angstrom (x2), Si-I = 2.55 Angstrom (x2)
+!   Relax will adjust these; the guide's pass range is
+!   Si-H 1.48-1.52 Angstrom and Si-I 2.50-2.60 Angstrom.
+!
+! FUNCTIONAL: PBE-D3(BJ), as the repo protocol requires.
+!   In QE 7.5 that is input_dft = 'PBE' plus vdw_corr = 'dft-d3'
+!   with dftd3_version = 4 (4 = Grimme-D3 with BJ damping).
+!   Test 1 deliberately used plain PBE; do not copy this D3 setting
+!   back into Test 1, and do not change functional between this run
+!   and the later slab + adsorption runs that use its energy.
+!
+! CUTOFF: ecutwfc = 50 Ry / ecutrho = 400 Ry as the starting point
+!   (I is the heaviest element here and usually sets the cutoff).
+!   Check it the way the guide says: copy this file, change only
+!   ecutwfc/ecutrho to 40/320 Ry, run again, and compare the relaxed
+!   total energies. Pass = change < ~1 meV/atom (5 atoms, so total
+!   change < ~0.00037 Ry). If 40 vs 50 Ry differs by more, use 50 Ry
+!   (or higher) for the slab work, not 40 Ry.
+!   k-points: Gamma only — a molecule in a 15 Angstrom box needs
+!   no k-point grid. occupations = 'fixed' (molecule, not a solid).
+
+&CONTROL
+  calculation = 'relax'
+  prefix = 'sih2i2_gas'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 5
+  ntyp = 3
+  ecutwfc = 50.0
+  ecutrho = 400.0
+  input_dft = 'PBE'
+  vdw_corr = 'dft-d3'
+  dftd3_version = 4
+  occupations = 'fixed'
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.7
+  electron_maxstep = 100
+/
+&IONS
+  forc_conv_thr = 1.0d-3
+/
+CELL_PARAMETERS angstrom
+  15.0  0.0  0.0
+   0.0 15.0  0.0
+   0.0  0.0 15.0
+ATOMIC_SPECIES
+  Si  28.0855  Si.pbe-n-kjpaw_psl.1.0.0.UPF
+  H    1.0079  H.pbe-rrkjus_psl.1.0.0.UPF
+  I  126.9045  I.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS angstrom
+  Si  7.5000  7.5000  7.5000
+  H   8.3545  8.3545  8.3545
+  H   8.3545  6.6455  6.6455
+  I   6.0278  8.9722  6.0278
+  I   6.0278  6.0278  8.9722
+K_POINTS gamma

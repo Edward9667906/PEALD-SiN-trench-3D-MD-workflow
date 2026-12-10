@@ -1,0 +1,59 @@
+! Test 1 — Silicon bulk SCF, Quantum ESPRESSO (pw.x)
+! Goal: DFT and MD simulation with Quantum ESPRESSO and LAMMPS
+! Repo: https://github.com/Edward9667906/PEALD-SiN-trench-3D-MD-workflow
+! Repo protocol: PBE-D3(BJ) or optB86b-vdW; 500-600 eV cutoff (PAW);
+!   3x3x1 k-points for slabs. This bulk test uses plain PBE on purpose:
+!   dispersion is negligible for bulk Si, and the point here is to prove
+!   the install / pseudopotential / input work before any surface.
+!   Switch D3(BJ) on for Test 2 (SiH2I2 gas) and Test 3 (SiN slab).
+!
+! HOW TO RUN (workstation, MPI build):
+!   1. Download a PBE pseudopotential for Si and put it in ./pseudo/
+!      Suggested set: SSSP precision library, e.g.
+!      Si.pbe-n-kjpaw_psl.1.0.0.UPF
+!      If your file has a different name, change pseudo_dir / the
+!      ATOMIC_SPECIES line below to match the file you actually have.
+!   2. mpirun -np <cores> pw.x -in test1-si-bulk.in > test1-si-bulk.out
+!   3. grep "!    total energy" test1-si-bulk.out
+!
+! CONVERGENCE SWEEP (pass = < ~1 meV/atom between steps):
+!   Copy this file and change ecutwfc to 30, 40, 50, 60 Ry in turn
+!   (ecutrho = 8 x ecutwfc each time). 500-600 eV = 37-44 Ry, so this
+!   sweep brackets the repo's cutoff range.
+!   Then repeat at the converged cutoff with K_POINTS 6 6 6, 8 8 8,
+!   10 10 10 and compare total energy per atom.
+!   Expected: diamond Si, a = 5.43 Angstrom = 10.26 Bohr; 2 atoms/cell.
+!   A lattice-constant scan around 10.26 Bohr is the next check in the
+!   starter plan (dft/qe/qe-starter-plan-workstation.md).
+
+&CONTROL
+  calculation = 'scf'
+  prefix = 'si_bulk'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 2
+  celldm(1) = 10.26
+  nat = 2
+  ntyp = 1
+  ecutwfc = 40.0
+  ecutrho = 320.0
+  input_dft = 'PBE'
+  occupations = 'smearing'
+  smearing = 'gaussian'
+  degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.7
+  electron_maxstep = 100
+/
+ATOMIC_SPECIES
+  Si  28.0855  Si.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  Si  0.00  0.00  0.00
+  Si  0.25  0.25  0.25
+K_POINTS automatic
+  8 8 8  0 0 0
