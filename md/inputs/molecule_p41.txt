@@ -1,0 +1,22 @@
+# P41 (SiH2I2) molecule template for LAMMPS fix deposit
+# Format: LAMMPS molecule file
+# Units: metal (Angstrom, ps, eV, amu)
+#
+# Num atoms
+5
+# Num bonds
+0
+# Num angles
+0
+# Num dihedrals
+0
+# Num impropers
+0
+# Atom template section
+# id type x y z charge
+1 Si   0.000   0.000   0.000   0.0
+2 H    1.480   0.000   0.000   0.0
+3 H   -0.740   1.282   0.000   0.0
+4 I    2.430   0.000   0.000   0.0
+5 I   -0.740   0.000   2.104   0.0
+# Bond template section (empty, 0 bonds)
